@@ -114,7 +114,7 @@ Los contratos canónicos del proyecto viven en [`.anclora/`](./.anclora/):
 - [`PRODUCTION_RUNTIME.md`](./.anclora/PRODUCTION_RUNTIME.md): runtime, CI, Git y secretos.
 - [`AOS_ADOPTION.md`](./.anclora/AOS_ADOPTION.md): invariantes y puerta de cambio.
 
-La política superior del workspace es `ANCLORA_WORKSPACE_AGENT_POLICY.md`.
+El núcleo del workspace es `AGENTS.md`.
 
 ## Estado y roadmap
 
