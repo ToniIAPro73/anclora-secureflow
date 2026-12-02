@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>SecureFlow — FAQ con GlassAccordion</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@600;700;800&display=swap">
+<style>
+body{margin:0;background:#061728}
+.sf{position:relative;width:100%;min-height:820px;overflow:hidden;background:#061728;color:#edf7ff;font-family:'DM Sans',sans-serif;isolation:isolate}
+.bg{position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 80% 30%,rgba(0,215,255,.38),transparent 32%),radial-gradient(circle at 62% 78%,rgba(138,125,255,.32),transparent 30%),radial-gradient(circle at 12% 85%,rgba(31,157,255,.3),transparent 32%),linear-gradient(160deg,#061728,#0a2235)}
+.orb{position:absolute;z-index:-1;border-radius:50%;filter:blur(2px)}
+.o1{width:260px;height:260px;right:120px;top:90px;background:radial-gradient(circle at 35% 30%,#37efff,#0d9db0 60%,transparent 72%);opacity:.75}
+.o2{width:180px;height:180px;right:420px;bottom:80px;background:radial-gradient(circle at 35% 30%,#a99cff,#5a48d6 60%,transparent 72%);opacity:.7}
+.lay{width:min(1180px,calc(100% - 80px));margin:0 auto;padding:110px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:80px;align-items:start}
+.eyebrow{margin:0 0 18px;color:#00d7ff;font:700 11px Manrope,sans-serif;letter-spacing:.34em}
+h2{margin:0;font:800 50px/1.05 Manrope,sans-serif;letter-spacing:-.05em}
+.sub{margin:22px 0 0;color:#a9c6d8;font-size:16px;line-height:1.55;max-width:320px}
+.list{display:flex;flex-direction:column;gap:10px}
+.glass{position:relative;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.07)),rgba(8,34,56,.6);backdrop-filter:blur(20px) saturate(1.7) brightness(1.05);-webkit-backdrop-filter:blur(20px) saturate(1.7) brightness(1.05);border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.06),inset 0 0 24px rgba(120,230,255,.08),0 14px 34px rgba(0,0,0,.3)}
+.it{border-radius:22px;overflow:hidden}
+.q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 24px;background:none;border:0;color:#edf7ff;font:700 16px 'DM Sans',sans-serif;text-align:left;cursor:pointer}
+.pl{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
+.a{padding:0 24px 22px;margin:0;color:#cfe6f3;font-size:15px;line-height:1.6;max-width:560px}
+.open{border-radius:30px;background:linear-gradient(145deg,rgba(255,255,255,.26),rgba(255,255,255,.1)),rgba(14,52,80,.72)}
+.tag{position:absolute;right:40px;bottom:30px;font:500 11px 'DM Sans';color:#a9c6d8;letter-spacing:.04em}
+</style>
+</helmet>
+<div class="sf">
+  <div class="bg" aria-hidden="true"></div><div class="orb o1" aria-hidden="true"></div><div class="orb o2" aria-hidden="true"></div>
+  <div class="lay">
+    <div>
+      <p class="eyebrow">PREGUNTAS FRECUENTES</p>
+      <h2>Resolvemos tus dudas.</h2>
+      <p class="sub">Cada tarjeta es una pieza de cristal que se abre y se curva sobre el color de fondo.</p>
+    </div>
+    <div class="list">
+      <div class="glass it"><button class="q" type="button" aria-expanded="false">¿Puedo utilizar una sola aplicación?<span class="pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button></div>
+      <div class="glass it open"><button class="q" type="button" aria-expanded="true">¿Puedo contratar un pack de dos, tres o cuatro aplicaciones?<span class="pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></span></button><p class="a">Sí. Los packs conceden permisos sobre varios productos desde una misma cuenta.</p></div>
+      <div class="glass it"><button class="q" type="button" aria-expanded="false">¿Cómo funciona el acceso mediante whitelist?<span class="pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button></div>
+      <div class="glass it"><button class="q" type="button" aria-expanded="false">¿Se almacenan mis documentos?<span class="pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button></div>
+      <div class="glass it"><button class="q" type="button" aria-expanded="false">¿Puedo ampliar mi acceso más adelante?<span class="pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button></div>
+      <div class="glass it"><button class="q" type="button" aria-expanded="false">¿Se añadirán nuevas aplicaciones a SecureFlow?<span class="pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button></div>
+    </div>
+  </div>
+  <div class="tag">GlassAccordion · tiles de cristal claro sobre fondo de color</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

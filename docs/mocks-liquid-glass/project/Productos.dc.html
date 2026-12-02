@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>SecureFlow — Productos con GlassCard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@600;700;800&display=swap">
+<style>
+body{margin:0;background:#061728}
+.sf{position:relative;width:100%;min-height:900px;overflow:hidden;background:#061728;color:#edf7ff;font-family:'DM Sans',sans-serif}
+.art{position:absolute;left:0;right:0;top:0;height:640px;background:url('/_blob/4d1435d68fc4ef1b8af9088a2f68caaf') center top/100% auto no-repeat}
+.fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,23,40,.35) 0%,rgba(6,23,40,.0) 25%,rgba(6,23,40,.1) 52%,#061728 80%)}
+.wrap{position:relative;z-index:2;width:min(1180px,calc(100% - 80px));margin:0 auto;padding-top:96px}
+.hd{text-align:center;margin-bottom:300px}
+.eyebrow{margin:0 0 17px;color:#00d7ff;font:700 11px Manrope,sans-serif;letter-spacing:.34em}
+h2{margin:0;font:800 50px/1.05 Manrope,sans-serif;letter-spacing:-.05em;text-shadow:0 2px 24px rgba(6,23,40,.8)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.glass{position:relative;background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.05)),rgba(8,34,56,.62);backdrop-filter:blur(8px) saturate(1.5) brightness(1.05);-webkit-backdrop-filter:blur(8px) saturate(1.5) brightness(1.05);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.06),inset 0 0 26px rgba(120,230,255,.08),0 20px 44px rgba(0,0,0,.4)}
+.card{border-radius:26px;padding:30px 26px 26px;min-height:300px;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden}
+.card::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 70% at 20% 0%,var(--c),transparent 60%);opacity:.45}
+.card>*{position:relative}
+.idx{position:absolute!important;top:28px;right:26px;font:700 11px Manrope;letter-spacing:.12em;color:rgba(220,240,250,.7)}
+.cat{margin:0 0 16px;font:700 10px Manrope;letter-spacing:.25em;color:var(--c2)}
+h3{margin:0;font:800 28px Manrope;letter-spacing:-.05em}
+.d{margin:18px 0 auto;max-width:220px;font-size:15px;line-height:1.5;color:#d3e8f4}
+.lnk{display:inline-flex;align-items:center;gap:10px;margin-top:22px;height:40px;padding:0 18px;border-radius:999px;font:700 13px 'DM Sans';color:#edf7ff;text-decoration:none}
+.lnk svg{transition:transform .2s}
+.tag{position:relative;z-index:2;text-align:center;margin-top:46px;font:500 11px 'DM Sans';color:#a9c6d8;letter-spacing:.04em}
+</style>
+</helmet>
+<div class="sf">
+  <div class="art" aria-hidden="true"></div>
+  <div class="fade" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hd">
+      <p class="eyebrow">NUESTRAS SOLUCIONES</p>
+      <h2>Cuatro capacidades, un flujo completo.</h2>
+    </div>
+    <div class="grid">
+      <article class="glass card" style="--c:rgba(55,239,255,.5);--c2:#5ff2ff"><span class="idx">01</span><p class="cat">PREPARAR</p><h3>FileStudio</h3><p class="d">Prepara, convierte y organiza tus archivos.</p><a class="glass lnk" href="#access">Conocer producto <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+      <article class="glass card" style="--c:rgba(31,157,255,.55);--c2:#6cbcff"><span class="idx">02</span><p class="cat">PROTEGER</p><h3>PurgeDoc</h3><p class="d">Protege y anonimiza información sensible.</p><a class="glass lnk" href="#access">Conocer producto <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+      <article class="glass card" style="--c:rgba(138,125,255,.6);--c2:#b3a9ff"><span class="idx">03</span><p class="cat">EXTRAER</p><h3>TableExtract</h3><p class="d">Extrae tablas y datos estructurados desde documentos.</p><a class="glass lnk" href="#access">Conocer producto <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+      <article class="glass card" style="--c:rgba(0,215,255,.5);--c2:#5ff2ff"><span class="idx">04</span><p class="cat">AUTOMATIZAR</p><h3>CleanSheet</h3><p class="d">Limpia, transforma y automatiza tus datos.</p><a class="glass lnk" href="#access">Conocer producto <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+    </div>
+    <p class="tag">GlassCard (blur 3 px, tint bajo) sobre la ilustración · enlaces como GlassButton clear</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

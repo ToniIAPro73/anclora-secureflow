@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>SecureFlow — Móvil con GlassMenu</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@600;700;800&display=swap">
+<style>
+body{margin:0;background:#061728}
+.sf{position:relative;width:390px;height:844px;overflow:hidden;background:#061728;color:#edf7ff;font-family:'DM Sans',sans-serif}
+.bg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,23,40,.2) 0%,rgba(6,23,40,.85) 55%,#061728 80%),url('/_blob/5d3a5734867c5dccaa8f28f40aa1db7f') 70% top/auto 62% no-repeat}
+.glass{position:relative;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.07)),rgba(8,34,56,.7);backdrop-filter:blur(22px) saturate(1.7) brightness(1.05);-webkit-backdrop-filter:blur(22px) saturate(1.7) brightness(1.05);border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.07),inset 0 0 20px rgba(120,230,255,.1),0 14px 34px rgba(0,0,0,.4)}
+.head{position:absolute;z-index:3;top:14px;left:14px;right:14px;height:56px;border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 16px}
+.brand{display:flex;align-items:center;gap:8px;font:500 15px Manrope,sans-serif}
+.brand img{width:28px;height:28px;object-fit:contain}
+.brand b{font-weight:800}.brand i{font-style:normal;color:#37efff;font-weight:700}
+.mb{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#edf7ff;cursor:pointer}
+.menu{position:absolute;z-index:4;top:14px;right:14px;width:272px;border-radius:30px;padding:10px}
+.mh{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 6px 0 14px;font:700 12px Manrope;letter-spacing:.2em;color:#a9c6d8}
+.tools{display:flex;align-items:center;justify-content:space-between;padding:6px 14px 12px}
+.lens{display:flex;padding:3px;border-radius:999px}
+.lens a{padding:7px 14px;border-radius:999px;font:700 12px 'DM Sans';color:#a9c6d8;text-decoration:none}
+.lens a.on{color:#fff;background:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.sw{width:52px;height:30px;border-radius:999px;padding:3px;display:flex;justify-content:flex-end;align-items:center}
+.sw span{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;color:#06384f}
+.sep{height:1px;margin:0 10px;background:rgba(255,255,255,.18)}
+.it{display:flex;align-items:center;height:48px;padding:0 14px;margin:2px 0;border-radius:16px;font:500 16px 'DM Sans';color:#edf7ff;text-decoration:none}
+.it.on{background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.cta{display:flex;align-items:center;justify-content:center;height:50px;margin:8px 4px 4px;border-radius:999px;font:700 15px 'DM Sans';color:#021a28;background:rgba(0,200,235,.92);border:1px solid rgba(190,250,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.6);text-decoration:none}
+.hero{position:absolute;left:24px;right:24px;bottom:60px}
+.eyebrow{margin:0 0 14px;color:#00d7ff;font:700 10px Manrope;letter-spacing:.3em}
+h1{margin:0;font:800 42px/1 Manrope;letter-spacing:-.05em}
+.lead{margin:18px 0 24px;color:#a9c6d8;font-size:16px;line-height:1.5}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font:700 15px 'DM Sans';color:#021a28;background:rgba(0,200,235,.92);border:1px solid rgba(190,250,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.6);text-decoration:none}
+</style>
+</helmet>
+<div class="sf">
+  <div class="bg" aria-hidden="true"></div>
+  <section class="hero">
+    <p class="eyebrow">ANCLORA SECUREFLOW</p>
+    <h1>Del archivo original al dato listo para usar.</h1>
+    <p class="lead">Prepara archivos, protege información sensible, extrae datos y automatiza tus flujos de trabajo.</p>
+    <a class="btn" href="#access">Solicitar acceso</a>
+  </section>
+  <header class="head glass" style="visibility:hidden"></header>
+  <nav class="menu glass" aria-label="Navegación principal">
+    <div class="mh"><span>MENÚ</span><span class="mb glass" role="img" aria-label="Cerrar menú"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span></div>
+    <div class="tools"><div class="lens glass" role="group" aria-label="Idioma"><a class="on" href="#es">ES</a><a href="#en">EN</a></div><span class="sw glass" role="img" aria-label="Modo oscuro activo"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span></span></div>
+    <div class="sep"></div>
+    <a class="it on" href="#products">Productos</a><a class="it" href="#security">Seguridad</a><a class="it" href="#faq">FAQ</a>
+    <a class="cta" href="#access">Solicitar acceso</a>
+  </nav>
+  <div class="brand" style="position:absolute;z-index:3;top:28px;left:28px"><img src="/_blob/00d858aaeafc9bb631808384ddfe0e24" alt=""><span><b>Anclora</b> <i>SecureFlow</i></span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

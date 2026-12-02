@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>SecureFlow — Formulario con GlassSelect y GlassActionButton</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@600;700;800&display=swap">
+<style>
+body{margin:0;background:#061728}
+.sf{position:relative;width:100%;min-height:820px;overflow:hidden;background:#061728;color:#edf7ff;font-family:'DM Sans',sans-serif;isolation:isolate}
+.bg{position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 18% 30%,rgba(0,215,255,.28),transparent 34%),radial-gradient(circle at 85% 70%,rgba(138,125,255,.34),transparent 34%),linear-gradient(160deg,#061728,#0a2235)}
+.lay{width:min(1180px,calc(100% - 80px));margin:0 auto;padding:100px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:72px;align-items:start}
+.eyebrow{margin:0 0 18px;color:#00d7ff;font:700 11px Manrope,sans-serif;letter-spacing:.3em}
+h2{margin:0;font:800 46px/1.05 Manrope,sans-serif;letter-spacing:-.05em}
+.sub{margin:22px 0 0;color:#a9c6d8;font-size:17px;line-height:1.55;max-width:380px}
+.rule{width:64px;height:2px;margin-top:34px;background:linear-gradient(90deg,#00d7ff,transparent)}
+.glass{position:relative;background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.06)),rgba(8,34,56,.66);backdrop-filter:blur(20px) saturate(1.7) brightness(1.05);-webkit-backdrop-filter:blur(20px) saturate(1.7) brightness(1.05);border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.06),inset 0 0 24px rgba(120,230,255,.08),0 18px 40px rgba(0,0,0,.3)}
+.form{border-radius:32px;padding:34px;display:flex;flex-direction:column;gap:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:flex;flex-direction:column;gap:8px;font-size:12px;font-weight:700;letter-spacing:.04em;color:#cfe6f3}
+.in{height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(6,23,40,.6);color:#edf7ff;padding:0 16px;font:500 15px 'DM Sans',sans-serif;box-sizing:border-box;width:100%}
+.in::placeholder{color:#7f9db0}
+textarea.in{height:92px;padding:12px 16px;resize:none}
+.sel{position:relative}
+.selb{display:flex;align-items:center;justify-content:space-between;height:48px;border-radius:24px;padding:0 18px;font:500 15px 'DM Sans';color:#edf7ff}
+.menu{position:absolute;z-index:5;left:0;right:0;top:-6px;border-radius:24px;padding:8px}
+.menu .h{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 12px;font:500 15px 'DM Sans';color:#a9c6d8}
+.opt{display:flex;align-items:center;gap:10px;height:38px;padding:0 12px;border-radius:12px;font:500 14px 'DM Sans';color:#edf7ff}
+.opt.on{background:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.act{display:flex;align-items:center;gap:20px;margin-top:6px}
+.ab{display:inline-flex;align-items:center;gap:14px;height:56px;padding:0 10px 0 28px;border-radius:999px;font:700 16px 'DM Sans';color:#021a28;background:rgba(0,200,235,.92);border:1px solid rgba(190,250,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 12px 30px rgba(0,200,235,.3);cursor:pointer}
+.dr{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(0,60,90,.3)}
+.note{margin:0;font-size:13px;line-height:1.5;color:#a9c6d8;max-width:300px}
+.warn{position:absolute;left:0;right:0;bottom:24px;text-align:center;font:500 11px 'DM Sans';color:#a9c6d8;letter-spacing:.04em}
+</style>
+</helmet>
+<div class="sf">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="lay">
+    <div>
+      <p class="eyebrow">ÚNETE A LA LISTA DE ACCESO ANTICIPADO</p>
+      <h2>Prepara tu flujo de datos con más seguridad.</h2>
+      <p class="sub">Solicita acceso a una aplicación concreta o a un pack de SecureFlow.</p>
+      <div class="rule"></div>
+    </div>
+    <form class="glass form" aria-label="Solicitud de acceso">
+      <div class="row"><label for="n">Nombre<input id="n" class="in" value="Laura Martín" autocomplete="name"></label><label for="e">Email<input id="e" class="in" type="email" value="laura@empresa.com" autocomplete="email"></label></div>
+      <div class="row">
+        <label for="c">Empresa<input id="c" class="in" value="Empresa S.L." autocomplete="organization"></label>
+        <div class="sel">
+          <label>Producto o pack de interés<span class="glass selb">TableExtract<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></label>
+          <div class="glass menu" role="listbox" aria-label="Producto o pack de interés">
+            <div class="h">TableExtract<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg></div>
+            <div class="opt">FileStudio</div><div class="opt">PurgeDoc</div>
+            <div class="opt on"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>TableExtract</div>
+            <div class="opt">CleanSheet</div><div class="opt">Pack de dos aplicaciones</div><div class="opt">Pack de tres aplicaciones</div><div class="opt">SecureFlow Complete</div>
+          </div>
+        </div>
+      </div>
+      <div style="height:210px" aria-hidden="true"></div>
+      <label for="m">Mensaje opcional<textarea id="m" class="in" rows="3" placeholder="Cuéntanos tu caso de uso"></textarea></label>
+      <div class="act">
+        <button class="ab" type="submit">Solicitar acceso<span class="dr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06384f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+        <p class="note" role="status">El formulario queda preparado para conectar con la whitelist. Todavía no se ha enviado ningún dato.</p>
+      </div>
+    </form>
+  </div>
+  <div class="warn">GlassSelect (abierto) · GlassActionButton con gota. Ojo: su estado final no debe decir «Enviado ✓», porque el servicio aún no envía nada.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
