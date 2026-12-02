@@ -1,1 +1,50 @@
-{"v":3,"createdOnFiles":{"v":1,"at":"2026-12-02T12:00:00Z"},"title":"SecureFlow — mocks Liquid Glass","launch":{"view":"canvas"},"pages":[],"boards":{"Main.dc.html":{"x":0,"y":0,"w":1440,"h":780,"title":"1 · Hero + cabecera","expand":"fill"},"Productos.dc.html":{"x":1520,"y":0,"w":1440,"h":900,"title":"2 · Productos (GlassCard)","expand":"fill"},"Faq.dc.html":{"x":0,"y":1020,"w":1440,"h":820,"title":"3 · FAQ (GlassAccordion)","expand":"fill"},"Formulario.dc.html":{"x":1520,"y":1020,"w":1440,"h":820,"title":"4 · Formulario (GlassSelect + ActionButton)","expand":"fill"},"Movil.dc.html":{"x":3040,"y":0,"w":390,"h":844,"title":"5 · Móvil (GlassMenu)"}},"order":["Main.dc.html","Productos.dc.html","Faq.dc.html","Formulario.dc.html","Movil.dc.html"],"notes":{"aviso":{"x":3040,"y":920,"w":340,"text":"Simulación en CSS (backdrop-filter) de la apariencia Liquid Glass. Los componentes reales dibujan en WebGL2 y refractan de verdad el fondo; aquí solo se aproxima el aspecto.","fill":"blue"}}}
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-02T12:00:00Z" },
+  "title": "SecureFlow — mocks Liquid Glass",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 780, "title": "1 · Hero + cabecera (ref)", "expand": "fill" },
+    "Productos.dc.html": { "x": 1520, "y": 0, "w": 1440, "h": 900, "title": "2 · Productos (ref)", "expand": "fill" },
+    "Faq.dc.html": { "x": 0, "y": 1020, "w": 1440, "h": 820, "title": "3 · FAQ (ref)", "expand": "fill" },
+    "Formulario.dc.html": { "x": 1520, "y": 1020, "w": 1440, "h": 820, "title": "4 · Formulario (ref)", "expand": "fill" },
+    "Movil.dc.html": { "x": 3040, "y": 0, "w": 390, "h": 844, "title": "5 · Móvil (ref)" },
+    "Mock-A.dc.html": { "x": 0, "y": 1980, "w": 1440, "h": 1540, "title": "6 · A — Calma cromática (ref)", "expand": "fill" },
+    "Mock-B.dc.html": { "x": 1520, "y": 1980, "w": 1440, "h": 1540, "title": "7 · B — Flujo conectado (ref)", "expand": "fill" },
+    "Mock-C.dc.html": { "x": 3040, "y": 1980, "w": 1440, "h": 1540, "title": "8 · C — Editorial con cristal (ref)", "expand": "fill" },
+    "V1-Desktop-Dark.dc.html": { "x": 0, "y": 3820, "w": 1440, "h": 3600, "title": "9 · V1 Prism Marine — Desktop Dark (todas las secciones)", "expand": "fill" },
+    "V1-Desktop-Light.dc.html": { "x": 1520, "y": 3820, "w": 1440, "h": 3600, "title": "10 · V1 Prism Marine — Desktop Light (todas las secciones)", "expand": "fill" },
+    "V1-Tablet.dc.html": { "x": 3040, "y": 3820, "w": 834, "h": 4200, "title": "11 · V1 Prism Marine — Tablet 834px" },
+    "V1-Mobile.dc.html": { "x": 3960, "y": 3820, "w": 390, "h": 5000, "title": "12 · V1 Prism Marine — Mobile 390px + GlassMenu" },
+    "V2-Desktop-Light.dc.html": { "x": 0, "y": 7620, "w": 1440, "h": 3550, "title": "13 · V2 Bento Pipeline — Desktop Light (todas las secciones)", "expand": "fill" },
+    "V2-Mobile-Dark.dc.html": { "x": 1520, "y": 7620, "w": 390, "h": 4900, "title": "14 · V2 Bento Pipeline — Mobile Dark 390px" },
+    "V3-Desktop-Dark.dc.html": { "x": 2040, "y": 7620, "w": 1440, "h": 3700, "title": "15 · V3 Editorial Vault — Desktop Dark (todas las secciones)", "expand": "fill" },
+    "V3-Tablet-Light.dc.html": { "x": 3560, "y": 7620, "w": 834, "h": 4200, "title": "16 · V3 Editorial Vault — Tablet Light 834px" },
+    "V3-Mobile-Light.dc.html": { "x": 4480, "y": 7620, "w": 390, "h": 5100, "title": "17 · V3 Editorial Vault — Mobile Light 390px" }
+  },
+  "order": [
+    "V1-Desktop-Dark.dc.html",
+    "V1-Desktop-Light.dc.html",
+    "V1-Tablet.dc.html",
+    "V1-Mobile.dc.html",
+    "V2-Desktop-Light.dc.html",
+    "V2-Mobile-Dark.dc.html",
+    "V3-Desktop-Dark.dc.html",
+    "V3-Tablet-Light.dc.html",
+    "V3-Mobile-Light.dc.html",
+    "Main.dc.html",
+    "Productos.dc.html",
+    "Faq.dc.html",
+    "Formulario.dc.html",
+    "Movil.dc.html",
+    "Mock-A.dc.html",
+    "Mock-B.dc.html",
+    "Mock-C.dc.html"
+  ],
+  "notes": {
+    "aviso": { "x": 3040, "y": 920, "w": 340, "text": "Simulación en CSS (backdrop-filter) de la apariencia Liquid Glass. Los componentes reales dibujan en WebGL2 y refractan de verdad el fondo; aquí solo se aproxima el aspecto.", "fill": "blue" },
+    "mock-key": { "x": 0, "y": 3600, "w": 840, "text": "Tres direcciones de mejora. En cada artboard usa los controles Claro / Oscuro para comparar el mismo diseño. Son propuestas visuales estáticas, no cambios de producción.", "fill": "green" },
+    "v2-studio": { "x": 0, "y": 3720, "w": 1100, "text": "Propuestas completas (V1 Prism Marine, V2 Bento Pipeline, V3 Editorial Vault): cubren las 7 secciones (Header/GlassMenu, Hero, Productos, Seguridad, FAQ, Formulario, Footer) en 1440px, 834px y 390px, con tema Oscuro/Claro e idioma ES/EN.", "fill": "green" }
+  }
+}

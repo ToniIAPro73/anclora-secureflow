@@ -9,6 +9,7 @@ export const copy = {
       body: 'Prepara archivos, protege información sensible, extrae datos y automatiza tus flujos de trabajo.',
       primary: 'Solicitar acceso',
       secondary: 'Descubrir SecureFlow',
+      signals: ['PROCESANDO', 'CONTROL', 'LISTO'],
     },
     products: { eyebrow: 'NUESTRAS SOLUCIONES', title: 'Cuatro capacidades, un flujo completo.', link: 'Conocer producto' },
     security: {
@@ -39,7 +40,14 @@ export const copy = {
   },
   en: {
     nav: { products: 'Products', security: 'Security', faq: 'FAQ', access: 'Request access' },
-    hero: { eyebrow: 'ANCLORA SECUREFLOW', title: 'From the original file to data ready to use.', body: 'Prepare files, protect sensitive information, extract data and automate your workflows.', primary: 'Request access', secondary: 'Discover SecureFlow' },
+    hero: {
+      eyebrow: 'ANCLORA SECUREFLOW',
+      title: 'From the original file to data ready to use.',
+      body: 'Prepare files, protect sensitive information, extract data and automate your workflows.',
+      primary: 'Request access',
+      secondary: 'Discover SecureFlow',
+      signals: ['PROCESSING', 'CONTROL', 'READY'],
+    },
     products: { eyebrow: 'OUR SOLUTIONS', title: 'Four capabilities, one complete flow.', link: 'Learn about the product' },
     security: { eyebrow: 'SECURITY BY DESIGN', title: 'Your data, always under control.', items: [['Confidentiality', 'Processing designed to protect sensitive information.'], ['Integrity', 'Traceable, verifiable and reproducible results.'], ['Compliance', 'Tools designed for controlled document and data workflows.']], cta: 'Request evaluation access' },
     faq: { eyebrow: 'FREQUENTLY ASKED QUESTIONS', title: 'Answers, without the noise.', questions: [['Can I use a single application?', 'Yes. Each product can be used independently for the workflow you need to solve.'], ['Can I purchase a pack of two, three or four applications?', 'Yes. Packs grant access to several products from one account.'], ['How does whitelist access work?', 'Whitelist access is managed per user and product.'], ['Are my documents stored?', 'Each application defines its own processing flow. SecureFlow does not promise shared storage where none exists.'], ['Can I expand my access later?', 'Yes. Request additional products or move to a wider pack.'], ['Will new applications be added to SecureFlow?', 'Yes. The catalogue is prepared for future applications without changing your account.']] },

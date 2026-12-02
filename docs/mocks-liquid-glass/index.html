@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anclora SecureFlow — Liquid Glass Design Mocks Studio</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #061320;
+      color: #edf7ff;
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    }
+    .bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: rgba(6, 19, 32, 0.92);
+      border-bottom: 1px solid rgba(154, 218, 242, 0.16);
+      backdrop-filter: blur(14px);
+    }
+    .title {
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+    }
+    .title span { color: #18d8f0; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .group {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(154, 218, 242, 0.16);
+      gap: 2px;
+    }
+    button, a.open-link {
+      border: 0;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      background: transparent;
+      color: #9ec0d6;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    button.on {
+      background: linear-gradient(155deg, #3ee8ff, #00b8dc);
+      color: #032030;
+    }
+    a.open-link {
+      border: 1px solid rgba(52, 224, 248, 0.4);
+      color: #3ee8ff;
+    }
+    .stage {
+      padding: 24px 16px 48px;
+      display: flex;
+      justify-content: center;
+    }
+    iframe {
+      width: 1440px;
+      max-width: 100%;
+      height: calc(100vh - 110px);
+      min-height: 760px;
+      border: 1px solid rgba(154, 218, 242, 0.24);
+      border-radius: 22px;
+      background: #051320;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.5);
+      transition: width 0.25s ease;
+    }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="title">Anclora <span>SecureFlow</span> · Liquid Glass Mocks (All Sections)</div>
+    <div class="controls">
+      <div class="group" data-group="variant">
+        <button type="button" data-val="v1" class="on">V1 · Prism Marine</button>
+        <button type="button" data-val="v2">V2 · Bento Pipeline</button>
+        <button type="button" data-val="v3">V3 · Editorial Vault</button>
+      </div>
+      <div class="group" data-group="size">
+        <button type="button" data-val="1440" class="on">1440px Desktop</button>
+        <button type="button" data-val="834">834px Tablet</button>
+        <button type="button" data-val="390">390px Mobile</button>
+      </div>
+      <div class="group" data-group="theme">
+        <button type="button" data-val="dark" class="on">Oscuro</button>
+        <button type="button" data-val="light">Claro</button>
+      </div>
+      <div class="group" data-group="section">
+        <button type="button" data-val="#top" class="on">Hero</button>
+        <button type="button" data-val="#products">Productos</button>
+        <button type="button" data-val="#security">Seguridad</button>
+        <button type="button" data-val="#faq">FAQ</button>
+        <button type="button" data-val="#access">Formulario</button>
+      </div>
+      <a id="direct-link" class="open-link" target="_blank" rel="noopener">Abrir artboard ↗</a>
+    </div>
+  </header>
+  <main class="stage">
+    <iframe id="preview" title="SecureFlow Mock Preview"></iframe>
+  </main>
+  <script>
+    const MAP = {
+      'v1-1440-dark': './project/V1-Desktop-Dark.dc.html',
+      'v1-1440-light': './project/V1-Desktop-Light.dc.html',
+      'v1-834-dark': './project/V1-Tablet.dc.html',
+      'v1-834-light': './project/V1-Tablet.dc.html',
+      'v1-390-dark': './project/V1-Mobile.dc.html',
+      'v1-390-light': './project/V1-Mobile.dc.html',
+      'v2-1440-dark': './project/V2-Desktop-Light.dc.html',
+      'v2-1440-light': './project/V2-Desktop-Light.dc.html',
+      'v2-834-dark': './project/V2-Desktop-Light.dc.html',
+      'v2-834-light': './project/V2-Desktop-Light.dc.html',
+      'v2-390-dark': './project/V2-Mobile-Dark.dc.html',
+      'v2-390-light': './project/V2-Mobile-Dark.dc.html',
+      'v3-1440-dark': './project/V3-Desktop-Dark.dc.html',
+      'v3-1440-light': './project/V3-Desktop-Dark.dc.html',
+      'v3-834-dark': './project/V3-Tablet-Light.dc.html',
+      'v3-834-light': './project/V3-Tablet-Light.dc.html',
+      'v3-390-dark': './project/V3-Mobile-Light.dc.html',
+      'v3-390-light': './project/V3-Mobile-Light.dc.html',
+    };
+    const state = { variant: 'v1', size: '1440', theme: 'dark', section: '#top' };
+    const frame = document.getElementById('preview');
+    const link = document.getElementById('direct-link');
+
+    function syncThemeInsideFrame() {
+      try {
+        const doc = frame.contentDocument;
+        if (!doc) return;
+        const btn = doc.querySelector(`[data-action="theme"][data-val="${state.theme}"]`);
+        if (btn) btn.click();
+        if (state.section === '#top') {
+          frame.contentWindow.scrollTo({ top: 0, behavior: 'instant' });
+        } else {
+          const target = doc.querySelector(state.section);
+          if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+        }
+      } catch (_) {}
+    }
+
+    function update(reloadSrc = true) {
+      const src = MAP[`${state.variant}-${state.size}-${state.theme}`];
+      frame.style.width = `${state.size}px`;
+      link.href = src;
+      if (reloadSrc) {
+        frame.onload = syncThemeInsideFrame;
+        frame.src = src;
+      } else {
+        syncThemeInsideFrame();
+      }
+    }
+
+    document.querySelectorAll('.group').forEach((group) => {
+      const key = group.dataset.group;
+      group.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        group.querySelectorAll('button').forEach((b) => b.classList.remove('on'));
+        btn.classList.add('on');
+        state[key] = btn.dataset.val;
+        update(key === 'variant' || key === 'size');
+      });
+    });
+
+    update(true);
+  </script>
+</body>
+</html>
