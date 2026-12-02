@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import type { Locale } from '../i18n';
 import { copy } from '../i18n';
 import { plans } from '../data/plans';
@@ -14,6 +14,13 @@ export function AccessRequestForm({ locale }: { locale: Locale }) {
   const [product, setProduct] = useState<string | null>(null);
   const [error, setError] = useState('');
   const formRef = useRef<HTMLFormElement>(null);
+  // El selector de cristal toma el color de marca solo si su disparador declara un relleno propio.
+  useEffect(() => {
+    const trigger = formRef.current?.querySelector<HTMLElement>('.glass-teal [data-glass-host]');
+    if (!trigger) return;
+    trigger.dataset.glassFill = '';
+    trigger.style.backgroundColor = 'var(--soft-b)';
+  }, []);
   const send = async () => {
     const form = formRef.current;
     if (!form) return;

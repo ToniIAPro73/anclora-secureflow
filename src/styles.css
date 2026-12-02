@@ -313,4 +313,5 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .security-section { text-align: left; }
 .security-cta-wrap { display: flex; justify-content: center; margin-top: 8px; }
 :root[data-theme='light'] .site-header { background: rgba(232, 246, 251, .94); }
-.mobile-menu button { box-shadow: 0 0 0 1px rgba(120, 235, 255, .45), 0 0 18px rgba(0, 200, 230, .3); }
+@media (max-width: 900px) { :root[data-theme='light'] .hero__background { opacity: .32; background-position: 70% center; } }
+@media (max-width: 900px) { :root[data-theme='light'] .hero__background { opacity: 1; filter: none; background-image: radial-gradient(circle at 82% 38%, rgba(70, 200, 232, .5), transparent 58%), radial-gradient(circle at 10% 90%, rgba(138, 125, 255, .16), transparent 50%), linear-gradient(160deg, #eef7fb, #def2f9); } }
