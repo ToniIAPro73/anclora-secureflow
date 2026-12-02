@@ -1,0 +1,5 @@
+/* Tailwind v4 sin preflight: solo tokens y utilidades, para no pisar los estilos propios de styles.css.
+   Las utilidades van fuera de capa para que ganen a reglas de elemento (a, button) de styles.css. */
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css';
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));

@@ -1,8 +1,8 @@
 import type { Locale } from '../i18n';
-import { Icon } from './Icon';
+
+const options: { value: Locale; label: string }[] = [{ value: 'es', label: 'ES' }, { value: 'en', label: 'EN' }];
 
 export function LanguageToggle({ locale, onChange }: { locale: Locale; onChange: (locale: Locale) => void }) {
-  const nextLocale = locale === 'es' ? 'en' : 'es';
-  const labels = locale === 'es' ? { title: 'Cambiar a inglés', aria: 'Cambiar idioma. Idioma actual: español' } : { title: 'Switch to Spanish', aria: 'Change language. Current language: English' };
-  return <button className="language-toggle" type="button" data-testid="language-toggle-button" onClick={() => onChange(nextLocale)} title={labels.title} aria-label={labels.aria}><Icon name="globe" size={19} /><span>{locale.toUpperCase()}</span></button>;
+  const aria = locale === 'es' ? 'Idioma' : 'Language';
+  return <div className="lang-switch" role="group" aria-label={aria} data-testid="language-toggle-button">{options.map((option) => <button key={option.value} type="button" className={locale === option.value ? 'is-active' : ''} aria-pressed={locale === option.value} onClick={() => onChange(option.value)}>{option.label}</button>)}</div>;
 }

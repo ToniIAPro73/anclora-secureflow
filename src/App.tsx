@@ -8,6 +8,7 @@ import { AccessRequestForm } from './components/AccessRequestForm';
 import { Footer } from './components/Footer';
 import type { Locale } from './i18n';
 import './styles.css';
+import './glass.css';
 
 export default function App() {
   const [locale, setLocale] = useState<Locale>('es');
