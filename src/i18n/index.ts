@@ -79,6 +79,15 @@ export const copy = {
     form: {
       eyebrow: 'ÚNETE A LA LISTA DE ACCESO ANTICIPADO', title: 'Prepara tu flujo de datos con más seguridad.',
       body: 'Solicita acceso a una aplicación concreta o a un pack de SecureFlow.', name: 'Nombre', email: 'Email', company: 'Empresa', product: 'Producto o pack de interés', message: 'Mensaje opcional', submit: 'Solicitar acceso', note: 'El formulario queda preparado para conectar con la whitelist. Todavía no se ha enviado ningún dato.',
+      namePh: 'Tu nombre o responsable', emailPh: 'nombre@empresa.com', companyPh: 'Organización o equipo', messagePh: 'Cuéntanos qué volumen o flujo necesitas habilitar...',
+      sending: 'Preparando', done: 'Solicitud preparada', required: 'Selecciona un producto o pack.',
+      scopesLabel: 'Tipo de acceso',
+      scopes: [
+        { id: 'single', label: 'App' },
+        { id: 'pack', label: 'Packs' },
+        { id: 'complete', label: 'Suite' },
+      ],
+      steps: ['Indica aplicación o pack deseado.', 'Validamos permisos en tu whitelist.', 'Accedes sin cambiar de cuenta.'],
     },
     footer: 'Datos seguros. Organizaciones más inteligentes.',
   },
@@ -147,7 +156,18 @@ export const copy = {
         { id: 'roadmap', num: '06', tag: 'ECOSYSTEM', badge: 'Same account', rgb: '138, 125, 255', question: 'Will new applications be added to SecureFlow?', answer: 'Yes. The catalogue is prepared for future applications without changing your account.' },
       ],
     },
-    form: { eyebrow: 'JOIN THE EARLY ACCESS LIST', title: 'Prepare your data flow with more security.', body: 'Request access to one SecureFlow application or a pack.', name: 'Name', email: 'Email', company: 'Company', product: 'Product or pack of interest', message: 'Optional message', submit: 'Request access', note: 'The form is ready to connect to the whitelist. No data has been sent yet.' },
+    form: {
+      eyebrow: 'JOIN THE EARLY ACCESS LIST', title: 'Prepare your data flow with more security.', body: 'Request access to one SecureFlow application or a pack.', name: 'Name', email: 'Email', company: 'Company', product: 'Product or pack of interest', message: 'Optional message', submit: 'Request access', note: 'The form is ready to connect to the whitelist. No data has been sent yet.',
+      namePh: 'Your full name', emailPh: 'name@company.com', companyPh: 'Organisation or team', messagePh: 'Tell us which document workflow you need to enable...',
+      sending: 'Preparing', done: 'Request prepared', required: 'Select a product or pack.',
+      scopesLabel: 'Access scope',
+      scopes: [
+        { id: 'single', label: 'Single app' },
+        { id: 'pack', label: 'Packs' },
+        { id: 'complete', label: 'Suite' },
+      ],
+      steps: ['Choose an application or pack.', 'We enable permissions on your whitelist.', 'Access everything from one account.'],
+    },
     footer: 'Safer data. Smarter organisations.',
   },
 } as const;

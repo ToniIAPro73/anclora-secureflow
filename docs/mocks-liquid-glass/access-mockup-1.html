@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acceso · Mockup 1 · Cápsula Ejecutiva Biselada (Liquid Glass)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="access-mock-shared.css" />
+  <style>
+    .acc1-layout {
+      display: grid;
+      grid-template-columns: minmax(290px, 0.88fr) minmax(0, 1.12fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: center;
+    }
+    .acc1-trust {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-top: 22px;
+    }
+    .acc1-trust span {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 12px; border-radius: 999px;
+      font: 700 11.5px/1 Manrope, sans-serif; color: var(--ice);
+      border: 1px solid rgba(94, 242, 255, .28);
+      background: rgba(7, 29, 50, .58); backdrop-filter: blur(12px);
+    }
+    .acc1-trust i { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan-2); box-shadow: 0 0 8px var(--cyan); }
+    :root[data-theme='light'] .acc1-trust span {
+      background: rgba(255, 255, 255, .82); border-color: rgba(0, 127, 157, .26); color: #062135;
+    }
+
+    .acc1-card { padding: clamp(24px, 3.2vw, 34px); }
+    .acc1-card-inner { position: relative; z-index: 2; }
+    .acc1-status {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin-bottom: 18px; padding-bottom: 14px;
+      border-bottom: 1px solid rgba(94, 242, 255, .18);
+    }
+    :root[data-theme='light'] .acc1-status { border-bottom-color: rgba(0, 127, 157, .16); }
+    .acc1-status-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font: 700 10.5px/1 Manrope, sans-serif; letter-spacing: .2em; color: var(--cyan-2);
+    }
+    .acc1-status-badge i { width: 7px; height: 7px; border-radius: 50%; background: #4df0ff; box-shadow: 0 0 10px #4df0ff; }
+    .acc1-status-hint { font-size: 12px; font-weight: 600; color: var(--muted); }
+
+    .acc1-footer {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+      margin-top: 18px;
+    }
+    .acc1-note { margin: 0; font-size: 12.5px; color: var(--muted); max-width: 280px; line-height: 1.45; }
+
+    @media (max-width: 960px) {
+      .acc1-layout { grid-template-columns: 1fr; gap: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-lockup">
+      <img id="brand-logo-img" class="brand-mark" alt="Anclora SecureFlow" />
+      <span class="brand-name"><strong>Anclora</strong> <em>SecureFlow</em></span>
+    </div>
+    <nav class="desktop-nav" aria-label="Navegación mockup">
+      <a href="#access" data-nav="0">Productos</a>
+      <a href="#access" data-nav="1">Seguridad</a>
+      <a href="#access" data-nav="2">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <div class="pill-switch" role="group" aria-label="Idioma">
+        <button type="button" class="is-active" data-lang="es">ES</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">☾</button>
+      <button type="button" class="cta-pill" data-nav="3">Solicitar acceso</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="access" class="access-stage">
+      <div class="container">
+        <div class="acc1-layout">
+          <div>
+            <p class="eyebrow" id="eyebrow"></p>
+            <h1 class="access-title" id="title"></h1>
+            <p class="access-lead" id="body"></p>
+            <div class="access-rule"></div>
+            <div class="acc1-trust" id="trust"></div>
+          </div>
+
+          <div class="lg-access-card acc1-card" id="access-card">
+            <form class="acc1-card-inner" id="acc-form">
+              <div class="acc1-status">
+                <span class="acc1-status-badge"><i></i><span id="card-kicker">SOLICITUD DE EVALUACIÓN</span></span>
+                <span class="acc1-status-hint" id="card-step">Whitelist directa</span>
+              </div>
+
+              <div class="field-grid">
+                <label class="field-label">
+                  <span id="lbl-name"></span>
+                  <input class="lg-input" id="in-name" name="name" type="text" />
+                </label>
+                <label class="field-label">
+                  <span id="lbl-email"></span>
+                  <input class="lg-input" id="in-email" name="email" type="email" />
+                </label>
+                <label class="field-label">
+                  <span id="lbl-company"></span>
+                  <input class="lg-input" id="in-company" name="company" type="text" />
+                </label>
+                <div class="field-label">
+                  <span id="lbl-product"></span>
+                  <div class="lg-select-wrap" id="select-wrap">
+                    <button type="button" class="lg-select-trigger is-placeholder" id="select-btn" aria-expanded="false">
+                      <span id="select-val"></span>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="lg-select-menu" id="select-menu" hidden></div>
+                  </div>
+                </div>
+              </div>
+
+              <label class="field-label field-full">
+                <span id="lbl-msg"></span>
+                <textarea class="lg-textarea" id="in-msg" name="message"></textarea>
+              </label>
+
+              <div class="acc1-footer">
+                <button type="submit" class="lg-action-btn" id="submit-btn">
+                  <span id="submit-lbl"></span>
+                  <span aria-hidden="true">→</span>
+                </button>
+                <p class="acc1-note" id="form-note"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mock-switchbar">
+    <strong>Acceso Mockup 1 · Cápsula Ejecutiva</strong>
+    <a class="is-current" href="access-mockup-1.html">Mock 1</a>
+    <a href="access-mockup-2.html">Mock 2</a>
+    <a href="index.html">Galería</a>
+  </div>
+
+  <script src="access-mock-shared.js"></script>
+  <script>
+    const MOCK = window.SECUREFLOW_ACCESS_MOCK;
+    const state = { lang: 'es', theme: 'dark', product: '', submitted: false };
+
+    function render() {
+      const t = MOCK.copy[state.lang];
+      MOCK.applyTheme(state.theme);
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll('[data-nav]').forEach((el) => { el.textContent = t.nav[Number(el.dataset.nav)]; });
+      document.getElementById('eyebrow').textContent = t.eyebrow;
+      document.getElementById('title').textContent = t.title;
+      document.getElementById('body').textContent = t.body;
+      document.getElementById('trust').innerHTML = t.badges.map((b) => `<span><i></i>${b}</span>`).join('');
+
+      document.getElementById('card-kicker').textContent = state.lang === 'es' ? 'SOLICITUD DE EVALUACIÓN' : 'EVALUATION REQUEST';
+      document.getElementById('card-step').textContent = state.lang === 'es' ? 'Whitelist directa' : 'Direct whitelist';
+      document.getElementById('lbl-name').textContent = t.name;
+      document.getElementById('in-name').placeholder = t.namePh;
+      document.getElementById('lbl-email').textContent = t.email;
+      document.getElementById('in-email').placeholder = t.emailPh;
+      document.getElementById('lbl-company').textContent = t.company;
+      document.getElementById('in-company').placeholder = t.companyPh;
+      document.getElementById('lbl-product').textContent = t.product;
+      document.getElementById('lbl-msg').textContent = t.message;
+      document.getElementById('in-msg').placeholder = t.messagePh;
+      document.getElementById('submit-lbl').textContent = state.submitted ? t.done : t.submit;
+      document.getElementById('form-note').textContent = t.note;
+
+      const selected = t.options.find((o) => o.val === state.product);
+      const selectBtn = document.getElementById('select-btn');
+      selectBtn.classList.toggle('is-placeholder', !selected);
+      document.getElementById('select-val').textContent = selected ? selected.label : t.selectPh;
+
+      const menu = document.getElementById('select-menu');
+      menu.innerHTML = t.options.map((o) => (
+        `<button type="button" class="lg-select-opt${o.val === state.product ? ' is-selected' : ''}" data-opt="${o.val}">${o.label}</button>`
+      )).join('');
+      menu.querySelectorAll('[data-opt]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.product = btn.dataset.opt;
+          menu.hidden = true;
+          selectBtn.setAttribute('aria-expanded', 'false');
+          render();
+        });
+      });
+    }
+
+    const selectBtn = document.getElementById('select-btn');
+    const selectMenu = document.getElementById('select-menu');
+    selectBtn.addEventListener('click', () => {
+      const next = selectMenu.hidden;
+      selectMenu.hidden = !next;
+      selectBtn.setAttribute('aria-expanded', String(next));
+    });
+    document.addEventListener('click', (e) => {
+      if (!document.getElementById('select-wrap').contains(e.target)) {
+        selectMenu.hidden = true;
+        selectBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.getElementById('acc-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.submitted = true;
+      render();
+    });
+
+    document.querySelectorAll('[data-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.lang = btn.dataset.lang;
+        document.querySelectorAll('[data-lang]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        render();
+      });
+    });
+
+    const themeBtn = document.getElementById('theme-toggle');
+    themeBtn.addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      themeBtn.textContent = state.theme === 'dark' ? '☾' : '☀';
+      render();
+    });
+
+    MOCK.bindCardLight(document.getElementById('access-card'));
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acceso · Mockup 2 · Portal Enmarcado con Selector de Alcance (Liquid Glass)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="access-mock-shared.css" />
+  <style>
+    .acc2-layout {
+      display: grid;
+      grid-template-columns: minmax(290px, 0.84fr) minmax(0, 1.16fr);
+      gap: clamp(32px, 5vw, 68px);
+      align-items: center;
+    }
+    .acc2-steps {
+      margin: 26px 0 0; padding: 0; list-style: none;
+      display: flex; flex-direction: column; gap: 12px;
+      max-width: 390px;
+    }
+    .acc2-steps li {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 13.5px; color: var(--muted);
+    }
+    .acc2-steps strong {
+      width: 28px; height: 28px; flex: 0 0 28px; border-radius: 50%;
+      display: grid; place-items: center;
+      font: 800 11px/1 Manrope, sans-serif; color: var(--cyan-2);
+      border: 1px solid rgba(94, 242, 255, .36);
+      background: rgba(8, 36, 62, .72);
+    }
+    :root[data-theme='light'] .acc2-steps strong {
+      background: rgba(255, 255, 255, .92); border-color: rgba(0, 127, 157, .3); color: #05647c;
+    }
+
+    /* Doble marco Liquid Glass con cámara interior mate de máximo contraste */
+    .acc2-shell { padding: 10px; border-radius: 32px; }
+    .acc2-chamber {
+      position: relative; z-index: 2;
+      border-radius: 24px;
+      padding: clamp(22px, 2.8vw, 30px);
+      background: rgba(4, 15, 28, .9);
+      border: 1px solid rgba(94, 242, 255, .2);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14);
+    }
+    :root[data-theme='light'] .acc2-chamber {
+      background: rgba(255, 255, 255, .96);
+      border-color: rgba(0, 127, 157, .18);
+      box-shadow: inset 0 1px 0 #fff, 0 8px 24px rgba(10, 60, 86, .06);
+    }
+
+    /* Selector rápido de alcance integrado (estilo GlassTabs) */
+    .acc2-scope-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 18px;
+    }
+    .acc2-scope-dock {
+      display: inline-flex; padding: 3px; border-radius: 999px;
+      border: 1px solid rgba(94, 242, 255, .24);
+      background: rgba(8, 30, 52, .85);
+    }
+    :root[data-theme='light'] .acc2-scope-dock {
+      background: #e9f5fa; border-color: rgba(0, 127, 157, .22);
+    }
+    .acc2-scope-btn {
+      border: 0; border-radius: 999px; background: transparent; color: var(--muted);
+      padding: 6px 12px; font: 700 11.5px/1.2 Manrope, sans-serif; cursor: pointer;
+      transition: background .2s ease, color .2s ease;
+    }
+    .acc2-scope-btn.is-active {
+      color: var(--ice);
+      background: linear-gradient(135deg, rgba(55, 239, 255, .28), rgba(31, 157, 255, .22));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .36);
+    }
+    :root[data-theme='light'] .acc2-scope-btn.is-active {
+      color: #062135; background: #fff; box-shadow: 0 2px 8px rgba(10, 60, 86, .12);
+    }
+
+    .acc2-chips {
+      display: flex; flex-wrap: wrap; gap: 7px;
+      margin-top: 10px;
+    }
+    .acc2-chip {
+      border: 1px solid rgba(94, 242, 255, .24);
+      background: rgba(9, 34, 58, .72);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font: 700 12px/1 Manrope, sans-serif;
+      cursor: pointer;
+      transition: border-color .18s ease, background .18s ease, color .18s ease;
+    }
+    .acc2-chip.is-selected {
+      color: var(--ice);
+      border-color: rgba(94, 242, 255, .78);
+      background: rgba(0, 215, 255, .2);
+    }
+    :root[data-theme='light'] .acc2-chip {
+      background: #f1f9fc; border-color: rgba(0, 127, 157, .22); color: #36596e;
+    }
+    :root[data-theme='light'] .acc2-chip.is-selected {
+      background: rgba(0, 127, 157, .14); border-color: rgba(0, 127, 157, .65); color: #05647c;
+    }
+
+    .acc2-submit-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      margin-top: 16px; padding-top: 14px;
+      border-top: 1px solid rgba(94, 242, 255, .16);
+    }
+    :root[data-theme='light'] .acc2-submit-row { border-top-color: rgba(0, 127, 157, .14); }
+    .acc2-note { margin: 0; font-size: 12px; color: var(--muted); }
+
+    @media (max-width: 960px) {
+      .acc2-layout { grid-template-columns: 1fr; gap: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-lockup">
+      <img id="brand-logo-img" class="brand-mark" alt="Anclora SecureFlow" />
+      <span class="brand-name"><strong>Anclora</strong> <em>SecureFlow</em></span>
+    </div>
+    <nav class="desktop-nav" aria-label="Navegación mockup">
+      <a href="#access" data-nav="0">Productos</a>
+      <a href="#access" data-nav="1">Seguridad</a>
+      <a href="#access" data-nav="2">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <div class="pill-switch" role="group" aria-label="Idioma">
+        <button type="button" class="is-active" data-lang="es">ES</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">☾</button>
+      <button type="button" class="cta-pill" data-nav="3">Solicitar acceso</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="access" class="access-stage">
+      <div class="container">
+        <div class="acc2-layout">
+          <div>
+            <p class="eyebrow" id="eyebrow"></p>
+            <h1 class="access-title" id="title"></h1>
+            <p class="access-lead" id="body"></p>
+            <div class="access-rule"></div>
+            <ol class="acc2-steps" id="steps"></ol>
+          </div>
+
+          <div class="lg-access-card acc2-shell" id="access-card">
+            <form class="acc2-chamber" id="acc-form">
+              <div class="acc2-scope-row">
+                <span class="field-label" style="margin:0;" id="lbl-product"></span>
+                <div class="acc2-scope-dock" id="scope-dock" role="group" aria-label="Tipo de acceso"></div>
+              </div>
+
+              <div class="acc2-chips" id="quick-chips"></div>
+
+              <div class="field-grid" style="margin-top: 16px;">
+                <label class="field-label">
+                  <span id="lbl-name"></span>
+                  <input class="lg-input" id="in-name" name="name" type="text" />
+                </label>
+                <label class="field-label">
+                  <span id="lbl-email"></span>
+                  <input class="lg-input" id="in-email" name="email" type="email" />
+                </label>
+              </div>
+
+              <label class="field-label field-full">
+                <span id="lbl-company"></span>
+                <input class="lg-input" id="in-company" name="company" type="text" />
+              </label>
+
+              <label class="field-label field-full">
+                <span id="lbl-msg"></span>
+                <textarea class="lg-textarea" id="in-msg" name="message" style="min-height:68px;"></textarea>
+              </label>
+
+              <div class="acc2-submit-row">
+                <p class="acc2-note" id="form-note"></p>
+                <button type="submit" class="lg-action-btn" id="submit-btn">
+                  <span id="submit-lbl"></span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mock-switchbar">
+    <strong>Acceso Mockup 2 · Portal Enmarcado</strong>
+    <a href="access-mockup-1.html">Mock 1</a>
+    <a class="is-current" href="access-mockup-2.html">Mock 2</a>
+    <a href="index.html">Galería</a>
+  </div>
+
+  <script src="access-mock-shared.js"></script>
+  <script>
+    const MOCK = window.SECUREFLOW_ACCESS_MOCK;
+    const state = { lang: 'es', theme: 'dark', scope: 'single', product: 'filestudio', submitted: false };
+
+    function render() {
+      const t = MOCK.copy[state.lang];
+      MOCK.applyTheme(state.theme);
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll('[data-nav]').forEach((el) => { el.textContent = t.nav[Number(el.dataset.nav)]; });
+      document.getElementById('eyebrow').textContent = t.eyebrow;
+      document.getElementById('title').textContent = t.title;
+      document.getElementById('body').textContent = t.body;
+
+      const stepsEs = ['Indica aplicación o pack deseado.', 'Validamos permisos en tu whitelist.', 'Accedes sin cambiar de cuenta.'];
+      const stepsEn = ['Choose an application or pack.', 'We enable permissions on your whitelist.', 'Access everything from one account.'];
+      document.getElementById('steps').innerHTML = (state.lang === 'es' ? stepsEs : stepsEn)
+        .map((txt, idx) => `<li><strong>0${idx + 1}</strong><span>${txt}</span></li>`)
+        .join('');
+
+      document.getElementById('lbl-product').textContent = t.product;
+      const scopes = state.lang === 'es'
+        ? [{ id: 'single', label: 'App' }, { id: 'pack', label: 'Packs' }, { id: 'suite', label: 'Suite' }]
+        : [{ id: 'single', label: 'Single app' }, { id: 'pack', label: 'Packs' }, { id: 'suite', label: 'Full suite' }];
+
+      const dock = document.getElementById('scope-dock');
+      dock.innerHTML = scopes.map((s) => (
+        `<button type="button" class="acc2-scope-btn${s.id === state.scope ? ' is-active' : ''}" data-scope="${s.id}">${s.label}</button>`
+      )).join('');
+
+      const filtered = t.options.filter((o) => o.group === state.scope);
+      const chips = document.getElementById('quick-chips');
+      chips.innerHTML = filtered.map((o) => (
+        `<button type="button" class="acc2-chip${o.val === state.product ? ' is-selected' : ''}" data-pick="${o.val}">${o.label}</button>`
+      )).join('');
+
+      dock.querySelectorAll('[data-scope]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.scope = btn.dataset.scope;
+          const nextList = t.options.filter((o) => o.group === state.scope);
+          if (!nextList.some((o) => o.val === state.product)) state.product = nextList[0]?.val || '';
+          render();
+        });
+      });
+      chips.querySelectorAll('[data-pick]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.product = btn.dataset.pick;
+          render();
+        });
+      });
+
+      document.getElementById('lbl-name').textContent = t.name;
+      document.getElementById('in-name').placeholder = t.namePh;
+      document.getElementById('lbl-email').textContent = t.email;
+      document.getElementById('in-email').placeholder = t.emailPh;
+      document.getElementById('lbl-company').textContent = t.company;
+      document.getElementById('in-company').placeholder = t.companyPh;
+      document.getElementById('lbl-msg').textContent = t.message;
+      document.getElementById('in-msg').placeholder = t.messagePh;
+      document.getElementById('form-note').textContent = t.note;
+      document.getElementById('submit-lbl').textContent = state.submitted ? t.done : t.submit;
+    }
+
+    document.getElementById('acc-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.submitted = true;
+      render();
+    });
+
+    document.querySelectorAll('[data-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.lang = btn.dataset.lang;
+        document.querySelectorAll('[data-lang]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        render();
+      });
+    });
+
+    const themeBtn = document.getElementById('theme-toggle');
+    themeBtn.addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      themeBtn.textContent = state.theme === 'dark' ? '☾' : '☀';
+      render();
+    });
+
+    MOCK.bindCardLight(document.getElementById('access-card'));
+    render();
+  </script>
+</body>
+</html>
