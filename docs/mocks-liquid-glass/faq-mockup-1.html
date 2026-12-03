@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ · Mockup 1 · Acordeón Biselado 3D Frontal (Liquid Glass)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="faq-mock-shared.css" />
+  <style>
+    .faq1-grid {
+      display: grid;
+      grid-template-columns: minmax(290px, 0.92fr) minmax(0, 1.48fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: start;
+    }
+    .faq1-aside { padding-top: 8px; }
+
+    /* Cápsula filtro Liquid Glass */
+    .faq1-filters {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 26px;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(94, 242, 255, .24);
+      background: rgba(7, 29, 50, .58);
+      backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14);
+    }
+    :root[data-theme='light'] .faq1-filters {
+      background: rgba(255, 255, 255, .74);
+      border-color: rgba(0, 127, 157, .24);
+      box-shadow: inset 0 1px 0 #fff, 0 8px 22px rgba(14, 70, 96, .1);
+    }
+    .faq1-filter-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font: 700 12px/1.2 Manrope, sans-serif;
+      color: var(--muted);
+      background: transparent;
+      transition: background .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .faq1-filter-btn.is-active {
+      color: var(--ice);
+      background: linear-gradient(135deg, rgba(55, 239, 255, .26), rgba(31, 157, 255, .22));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .36), 0 0 18px rgba(0, 215, 255, .2);
+    }
+    :root[data-theme='light'] .faq1-filter-btn.is-active {
+      color: #062135;
+      background: linear-gradient(135deg, #ffffff, rgba(196, 238, 249, .9));
+      box-shadow: inset 0 1px 0 #fff, 0 4px 12px rgba(0, 127, 157, .16);
+    }
+
+    .faq1-note {
+      margin-top: 24px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      max-width: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .faq1-note strong { display: block; font-size: 13.5px; color: var(--ice); margin-bottom: 3px; }
+    .faq1-note span { font-size: 12.5px; color: var(--muted); }
+    .faq1-note-cta {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ice);
+      border: 1px solid rgba(94, 242, 255, .4);
+      background: rgba(0, 215, 255, .14);
+    }
+    :root[data-theme='light'] .faq1-note-cta { color: #05647c; border-color: rgba(0, 127, 157, .35); background: rgba(0, 127, 157, .12); }
+
+    /* Pila de tarjetas FAQ biseladas con elevación frontal pura */
+    .faq1-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .faq1-card { border-radius: 22px; overflow: visible; }
+    .faq1-trigger {
+      position: relative; z-index: 2;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      color: var(--ice);
+    }
+    .faq1-num {
+      display: inline-grid;
+      place-items: center;
+      min-width: 34px;
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font: 700 11px/1 Manrope, sans-serif;
+      letter-spacing: .06em;
+      color: rgb(var(--acc));
+      border: 1px solid rgba(var(--acc), .36);
+      background: rgba(var(--acc), .12);
+    }
+    :root[data-theme='light'] .faq1-num {
+      color: #05647c;
+      background: rgba(var(--acc), .14);
+      border-color: rgba(var(--acc), .44);
+    }
+    .faq1-q {
+      font-family: Manrope, sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -.015em;
+      line-height: 1.35;
+    }
+    .faq1-droplet {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--ice);
+      border: 1px solid rgba(var(--acc), .38);
+      background: linear-gradient(145deg, rgba(255, 255, 255, .14), rgba(var(--acc), .12));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .36), 0 4px 12px rgba(0, 12, 28, .25);
+      transition: transform .26s cubic-bezier(.22, 1, .36, 1), background .24s ease, border-color .24s ease;
+    }
+    :root[data-theme='light'] .faq1-droplet {
+      color: #062135;
+      background: linear-gradient(145deg, #fff, rgba(var(--acc), .16));
+      box-shadow: inset 0 1px 0 #fff, 0 4px 12px rgba(14, 70, 96, .12);
+    }
+    .faq1-card.is-open .faq1-droplet {
+      background: rgba(var(--acc), .24);
+      border-color: rgba(var(--acc), .82);
+    }
+    .faq1-droplet svg { transition: transform .26s cubic-bezier(.22, 1, .36, 1); }
+    .faq1-card.is-open .faq1-droplet svg { transform: rotate(45deg); }
+
+    .faq1-answer-box {
+      position: relative; z-index: 2;
+      padding: 0 22px 20px 72px;
+    }
+    .faq1-answer-box p {
+      margin: 0 0 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(var(--acc), .22);
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+    .faq1-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font: 700 10.5px/1 Manrope, sans-serif;
+      letter-spacing: .06em;
+      color: var(--ice);
+      border: 1px solid rgba(var(--acc), .34);
+      background: rgba(var(--acc), .1);
+    }
+    .faq1-badge i { width: 6px; height: 6px; border-radius: 50%; background: rgb(var(--acc)); box-shadow: 0 0 8px rgb(var(--acc)); }
+    :root[data-theme='light'] .faq1-badge { color: #05647c; background: rgba(var(--acc), .14); }
+
+    @media (max-width: 960px) {
+      .faq1-grid { grid-template-columns: 1fr; gap: 28px; }
+      .faq1-note { max-width: 100%; }
+    }
+    @media (max-width: 560px) {
+      .faq1-trigger { padding: 15px 16px; gap: 12px; }
+      .faq1-q { font-size: 14.5px; }
+      .faq1-answer-box { padding: 0 16px 16px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-lockup">
+      <img id="brand-logo-img" class="brand-mark" alt="Anclora SecureFlow" />
+      <span class="brand-name"><strong>Anclora</strong> <em>SecureFlow</em></span>
+    </div>
+    <nav class="desktop-nav" aria-label="Navegación mockup">
+      <a href="#faq" data-nav="0">Productos</a>
+      <a href="#faq" data-nav="1">Seguridad</a>
+      <a href="#faq" data-nav="2" class="is-current-nav">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <div class="pill-switch" role="group" aria-label="Idioma">
+        <button type="button" class="is-active" data-lang="es">ES</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">☾</button>
+      <button type="button" class="cta-pill" data-nav="3">Solicitar acceso</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="faq" class="faq-stage">
+      <div class="container">
+        <div class="faq1-grid">
+          <aside class="faq1-aside">
+            <p class="eyebrow" id="eyebrow"></p>
+            <h1 class="faq-title" id="title"></h1>
+            <p class="faq-subtitle" id="subtitle"></p>
+            <div class="faq1-filters" id="filters" role="group" aria-label="Filtrar preguntas"></div>
+            <div class="lg-faq-surface faq1-note">
+              <div>
+                <strong id="note-title">¿Acceso para tu equipo?</strong>
+                <span id="note-sub">Configuramos la whitelist por producto.</span>
+              </div>
+              <a href="#faq" class="faq1-note-cta" id="note-cta">Solicitar acceso</a>
+            </div>
+          </aside>
+
+          <div class="faq1-stack" id="faq-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mock-switchbar">
+    <strong>FAQ Mockup 1 · Biselada 3D Frontal</strong>
+    <a class="is-current" href="faq-mockup-1.html">Mock 1</a>
+    <a href="faq-mockup-2.html">Mock 2</a>
+    <a href="index.html">Galería</a>
+  </div>
+
+  <script src="faq-mock-shared.js"></script>
+  <script>
+    const MOCK = window.SECUREFLOW_FAQ_MOCK;
+    const state = { lang: 'es', theme: 'dark', filter: 'all', openId: 'single-app' };
+
+    function render() {
+      const t = MOCK.copy[state.lang];
+      MOCK.applyTheme(state.theme);
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll('[data-nav]').forEach((el) => { el.textContent = t.nav[Number(el.dataset.nav)]; });
+      document.getElementById('eyebrow').textContent = t.eyebrow;
+      document.getElementById('title').textContent = t.title;
+      document.getElementById('subtitle').textContent = t.subtitle;
+      document.getElementById('note-title').textContent = state.lang === 'es' ? '¿Acceso para tu equipo?' : 'Need team access?';
+      document.getElementById('note-sub').textContent = state.lang === 'es' ? 'Configuramos la whitelist por producto.' : 'We configure whitelist access per product.';
+      document.getElementById('note-cta').textContent = t.cta;
+
+      const filtersEl = document.getElementById('filters');
+      filtersEl.innerHTML = t.filters.map((f) => (
+        `<button type="button" class="faq1-filter-btn${f.id === state.filter ? ' is-active' : ''}" data-filter="${f.id}">${f.label}</button>`
+      )).join('');
+
+      const list = document.getElementById('faq-list');
+      const items = state.filter === 'all' ? t.items : t.items.filter((i) => i.group === state.filter);
+      list.innerHTML = items.map((item) => {
+        const isOpen = item.id === state.openId;
+        return `
+          <article class="lg-faq-surface faq1-card${isOpen ? ' is-open' : ''}" style="--acc:${item.rgb}" data-id="${item.id}">
+            <button type="button" class="faq1-trigger" aria-expanded="${isOpen}">
+              <span class="faq1-num">${item.num}</span>
+              <span class="faq1-q">${item.question}</span>
+              <span class="faq1-droplet" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </span>
+            </button>
+            <div class="faq-answer-panel">
+              <div class="faq-answer-inner">
+                <div class="faq1-answer-box">
+                  <p>${item.answer}</p>
+                  <span class="faq1-badge"><i></i>${item.tag} · ${item.badge}</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.faq1-card').forEach((card) => {
+        MOCK.bindForwardBezel(card);
+        card.querySelector('.faq1-trigger').addEventListener('click', () => {
+          const id = card.dataset.id;
+          state.openId = state.openId === id ? null : id;
+          render();
+        });
+      });
+
+      document.querySelectorAll('.faq1-note').forEach((n) => MOCK.bindForwardBezel(n));
+    }
+
+    document.getElementById('filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-filter]');
+      if (!btn) return;
+      state.filter = btn.dataset.filter;
+      const items = state.filter === 'all' ? MOCK.copy[state.lang].items : MOCK.copy[state.lang].items.filter((i) => i.group === state.filter);
+      if (!items.some((i) => i.id === state.openId)) state.openId = items[0]?.id || null;
+      render();
+    });
+
+    document.querySelectorAll('[data-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.lang = btn.dataset.lang;
+        document.querySelectorAll('[data-lang]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        render();
+      });
+    });
+
+    const themeBtn = document.getElementById('theme-toggle');
+    themeBtn.addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      themeBtn.textContent = state.theme === 'dark' ? '☾' : '☀';
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

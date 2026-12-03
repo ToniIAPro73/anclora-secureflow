@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ · Mockup 2 · Tiles Mórficos con Visor Destacado (Liquid Glass)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="faq-mock-shared.css" />
+  <style>
+    .faq2-grid {
+      display: grid;
+      grid-template-columns: minmax(300px, 0.96fr) minmax(0, 1.44fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: center;
+    }
+
+    /* Visor contextual Liquid Glass sincronizado a la izquierda */
+    .faq2-spotlight {
+      margin-top: 26px;
+      padding: 22px 24px;
+      border-radius: 24px;
+      max-width: 400px;
+    }
+    .faq2-spot-top {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 12px;
+    }
+    .faq2-spot-kicker {
+      font: 700 10.5px/1 Manrope, sans-serif;
+      letter-spacing: .22em;
+      color: var(--cyan-2);
+    }
+    .faq2-spot-count {
+      padding: 4px 10px; border-radius: 999px;
+      font: 700 11px/1 Manrope, sans-serif;
+      color: var(--ice);
+      border: 1px solid rgba(var(--acc), .42);
+      background: rgba(var(--acc), .15);
+    }
+    :root[data-theme='light'] .faq2-spot-count { color: #05647c; }
+    .faq2-spot-q {
+      position: relative; z-index: 2;
+      margin: 0 0 8px;
+      font-family: Manrope, sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -.025em;
+      color: var(--ice);
+    }
+    .faq2-spot-a {
+      position: relative; z-index: 2;
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .faq2-spot-controls {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(var(--acc), .22);
+    }
+    .faq2-nav-btns { display: inline-flex; gap: 6px; }
+    .faq2-step-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid rgba(var(--acc), .38);
+      background: rgba(255, 255, 255, .06);
+      color: var(--ice);
+      display: grid; place-items: center;
+      font-weight: 700;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .faq2-step-btn:hover { transform: scale(1.06); background: rgba(var(--acc), .2); }
+    :root[data-theme='light'] .faq2-step-btn { color: #062135; background: rgba(255, 255, 255, .85); }
+    .faq2-cta-link {
+      font: 700 12px/1 Manrope, sans-serif;
+      padding: 9px 15px; border-radius: 999px;
+      color: #032031;
+      background: linear-gradient(135deg, #42e8ff, #00b8d9);
+      box-shadow: 0 6px 18px rgba(0, 215, 255, .24);
+    }
+    :root[data-theme='light'] .faq2-cta-link { color: #fff; background: linear-gradient(135deg, #1b9eb8, #0b7b94); }
+
+    /* Estilo GlassAccordion "tiles": bloque cristalino unido cuyas piezas se separan y escalan al frente al abrir/hover */
+    .faq2-tiles {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .faq2-tile {
+      border-radius: 6px;
+      background: linear-gradient(155deg, rgba(14, 52, 82, .56), rgba(7, 27, 48, .7));
+    }
+    :root[data-theme='light'] .faq2-tile {
+      background: linear-gradient(155deg, rgba(255, 255, 255, .78), rgba(227, 244, 252, .72));
+    }
+    .faq2-tile:first-child { border-top-left-radius: 22px; border-top-right-radius: 22px; }
+    .faq2-tile:last-child { border-bottom-left-radius: 22px; border-bottom-right-radius: 22px; }
+    .faq2-tile.is-before-open { border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; }
+    .faq2-tile.is-after-open { border-top-left-radius: 18px; border-top-right-radius: 18px; }
+
+    /* Cuando se abre, se separa suavemente (gap de parting tiles) y se adelanta hacia el frente */
+    .faq2-tile.is-open {
+      margin: 10px 0;
+      border-radius: 22px;
+      background: linear-gradient(150deg, rgba(16, 62, 94, .8), rgba(6, 26, 48, .88));
+    }
+    :root[data-theme='light'] .faq2-tile.is-open {
+      background: linear-gradient(150deg, rgba(255, 255, 255, .94), rgba(220, 242, 251, .88));
+    }
+    .faq2-tile:first-child.is-open { margin-top: 0; }
+    .faq2-tile:last-child.is-open { margin-bottom: 0; }
+
+    .faq2-trigger {
+      position: relative; z-index: 2;
+      width: 100%; border: 0; background: transparent;
+      padding: 17px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      text-align: left; color: var(--ice);
+    }
+    .faq2-q-wrap { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .faq2-dot {
+      width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%;
+      background: rgba(var(--acc), .52);
+      transition: background .22s ease, box-shadow .22s ease, transform .22s ease;
+    }
+    .faq2-tile:hover .faq2-dot,
+    .faq2-tile.is-open .faq2-dot {
+      background: rgb(var(--acc));
+      box-shadow: 0 0 12px rgb(var(--acc));
+      transform: scale(1.25);
+    }
+    .faq2-q {
+      font-family: Manrope, sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -.015em;
+    }
+    .faq2-chevron {
+      flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%;
+      display: grid; place-items: center;
+      color: var(--muted);
+      border: 1px solid rgba(var(--acc), .26);
+      background: rgba(255, 255, 255, .06);
+      transition: transform .26s cubic-bezier(.22, 1, .36, 1), color .2s ease, border-color .2s ease;
+    }
+    .faq2-tile.is-open .faq2-chevron {
+      transform: rotate(180deg);
+      color: rgb(var(--acc));
+      border-color: rgba(var(--acc), .7);
+      background: rgba(var(--acc), .14);
+    }
+    :root[data-theme='light'] .faq2-chevron { color: #05647c; background: rgba(255, 255, 255, .85); }
+
+    .faq2-drawer {
+      position: relative; z-index: 2;
+      padding: 0 22px 19px 44px;
+    }
+    .faq2-drawer p {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .faq2-meta {
+      display: inline-flex; align-items: center; gap: 8px;
+      font: 700 10.5px/1 Manrope, sans-serif;
+      letter-spacing: .12em;
+      color: var(--cyan-2);
+    }
+
+    @media (max-width: 960px) {
+      .faq2-grid { grid-template-columns: 1fr; gap: 28px; }
+      .faq2-spotlight { max-width: 100%; }
+    }
+    @media (max-width: 560px) {
+      .faq2-trigger { padding: 15px 16px; }
+      .faq2-q { font-size: 14.5px; }
+      .faq2-drawer { padding: 0 16px 16px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-lockup">
+      <img id="brand-logo-img" class="brand-mark" alt="Anclora SecureFlow" />
+      <span class="brand-name"><strong>Anclora</strong> <em>SecureFlow</em></span>
+    </div>
+    <nav class="desktop-nav" aria-label="Navegación mockup">
+      <a href="#faq" data-nav="0">Productos</a>
+      <a href="#faq" data-nav="1">Seguridad</a>
+      <a href="#faq" data-nav="2" class="is-current-nav">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <div class="pill-switch" role="group" aria-label="Idioma">
+        <button type="button" class="is-active" data-lang="es">ES</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">☾</button>
+      <button type="button" class="cta-pill" data-nav="3">Solicitar acceso</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="faq" class="faq-stage">
+      <div class="container">
+        <div class="faq2-grid">
+          <div>
+            <p class="eyebrow" id="eyebrow"></p>
+            <h1 class="faq-title" id="title"></h1>
+            <p class="faq-subtitle" id="subtitle"></p>
+
+            <div class="lg-faq-surface faq2-spotlight" id="spotlight">
+              <div class="faq2-spot-top">
+                <span class="faq2-spot-kicker" id="spot-tag"></span>
+                <span class="faq2-spot-count" id="spot-count"></span>
+              </div>
+              <h2 class="faq2-spot-q" id="spot-q"></h2>
+              <p class="faq2-spot-a" id="spot-a"></p>
+              <div class="faq2-spot-controls">
+                <div class="faq2-nav-btns">
+                  <button type="button" class="faq2-step-btn" id="prev-btn" aria-label="Anterior">←</button>
+                  <button type="button" class="faq2-step-btn" id="next-btn" aria-label="Siguiente">→</button>
+                </div>
+                <a href="#faq" class="faq2-cta-link" id="spot-cta">Solicitar acceso</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq2-tiles" id="faq-tiles"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mock-switchbar">
+    <strong>FAQ Mockup 2 · Tiles Mórficos 3D</strong>
+    <a href="faq-mockup-1.html">Mock 1</a>
+    <a class="is-current" href="faq-mockup-2.html">Mock 2</a>
+    <a href="index.html">Galería</a>
+  </div>
+
+  <script src="faq-mock-shared.js"></script>
+  <script>
+    const MOCK = window.SECUREFLOW_FAQ_MOCK;
+    const state = { lang: 'es', theme: 'dark', activeIndex: 0 };
+
+    function render() {
+      const t = MOCK.copy[state.lang];
+      MOCK.applyTheme(state.theme);
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll('[data-nav]').forEach((el) => { el.textContent = t.nav[Number(el.dataset.nav)]; });
+      document.getElementById('eyebrow').textContent = t.eyebrow;
+      document.getElementById('title').textContent = t.title;
+      document.getElementById('subtitle').textContent = t.subtitle;
+      document.getElementById('spot-cta').textContent = t.cta;
+
+      const active = t.items[state.activeIndex];
+      const spot = document.getElementById('spotlight');
+      spot.style.setProperty('--acc', active.rgb);
+      document.getElementById('spot-tag').textContent = `${active.num} · ${active.tag}`;
+      document.getElementById('spot-count').textContent = `${state.activeIndex + 1} / ${t.items.length}`;
+      document.getElementById('spot-q').textContent = active.badge;
+      document.getElementById('spot-a').textContent = state.lang === 'es'
+        ? 'Navega entre preguntas clave sobre permisos, whitelist y alcance de cada aplicación.'
+        : 'Browse key answers covering licensing, whitelist scope, and application workflows.';
+
+      const tilesEl = document.getElementById('faq-tiles');
+      tilesEl.innerHTML = t.items.map((item, idx) => {
+        const isOpen = idx === state.activeIndex;
+        const isBefore = idx === state.activeIndex - 1;
+        const isAfter = idx === state.activeIndex + 1;
+        const cls = ['lg-faq-surface', 'faq2-tile', isOpen ? 'is-open' : '', isBefore ? 'is-before-open' : '', isAfter ? 'is-after-open' : ''].filter(Boolean).join(' ');
+        return `
+          <article class="${cls}" style="--acc:${item.rgb}" data-idx="${idx}">
+            <button type="button" class="faq2-trigger" aria-expanded="${isOpen}">
+              <span class="faq2-q-wrap">
+                <i class="faq2-dot" aria-hidden="true"></i>
+                <span class="faq2-q">${item.question}</span>
+              </span>
+              <span class="faq2-chevron" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </button>
+            <div class="faq-answer-panel">
+              <div class="faq-answer-inner">
+                <div class="faq2-drawer">
+                  <p>${item.answer}</p>
+                  <span class="faq2-meta">${item.num} · ${item.badge}</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      tilesEl.querySelectorAll('.faq2-tile').forEach((tile) => {
+        MOCK.bindForwardBezel(tile);
+        tile.querySelector('.faq2-trigger').addEventListener('click', () => {
+          state.activeIndex = Number(tile.dataset.idx);
+          render();
+        });
+      });
+      MOCK.bindForwardBezel(spot);
+    }
+
+    document.getElementById('prev-btn').addEventListener('click', () => {
+      const len = MOCK.copy[state.lang].items.length;
+      state.activeIndex = (state.activeIndex - 1 + len) % len;
+      render();
+    });
+    document.getElementById('next-btn').addEventListener('click', () => {
+      const len = MOCK.copy[state.lang].items.length;
+      state.activeIndex = (state.activeIndex + 1) % len;
+      render();
+    });
+
+    document.querySelectorAll('[data-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.lang = btn.dataset.lang;
+        document.querySelectorAll('[data-lang]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        render();
+      });
+    });
+
+    const themeBtn = document.getElementById('theme-toggle');
+    themeBtn.addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      themeBtn.textContent = state.theme === 'dark' ? '☾' : '☀';
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
