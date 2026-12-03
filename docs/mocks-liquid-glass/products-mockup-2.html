@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mockup 2 · Capas Espaciales 3D + Haz Perimetral Aurora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @property --beam-angle {
+      syntax: '<angle>';
+      inherits: false;
+      initial-value: 145deg;
+    }
+
+    :root {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      --navy: #061728;
+      --navy-2: #0a2235;
+      --ice: #edf7ff;
+      --muted: #a9c6d8;
+      --line: rgba(82, 186, 233, .22);
+      --cyan: #00d7ff;
+    }
+    :root[data-theme='light'] {
+      --navy: #eef7fb;
+      --navy-2: #e4f0f6;
+      --ice: #082338;
+      --muted: #466578;
+      --line: rgba(15, 92, 123, .18);
+      --cyan: #007f9d;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--navy); color: var(--ice); min-height: 100vh; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+
+    /* Header exacto */
+    .site-header {
+      position: sticky; top: 0; z-index: 20; height: 76px;
+      display: flex; align-items: center; gap: 32px;
+      padding: 0 max(30px, calc((100vw - 1320px) / 2));
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--navy) 86%, transparent);
+      backdrop-filter: blur(18px);
+    }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 11px; white-space: nowrap; }
+    .brand-mark { width: 40px; height: 40px; border-radius: 50%; object-fit: contain; box-shadow: 0 0 20px rgba(0, 215, 255, .35); }
+    .brand-name { font-family: Manrope, sans-serif; font-size: 17px; letter-spacing: -.045em; }
+    .brand-name strong { font-weight: 800; }
+    .brand-name em { color: var(--cyan); font-style: normal; font-weight: 600; }
+    .desktop-nav { display: flex; align-items: center; gap: 30px; margin-left: auto; font-size: 13px; color: var(--muted); }
+    .header-actions { display: flex; align-items: center; gap: 12px; }
+    .pill-switch {
+      display: inline-flex; padding: 3px; border-radius: 999px;
+      border: 1px solid var(--line); background: color-mix(in srgb, var(--navy-2) 78%, transparent);
+    }
+    .pill-switch button {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 6px 11px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .pill-switch button.is-active {
+      color: var(--ice); background: rgba(0, 215, 255, .22);
+      box-shadow: 0 0 14px rgba(0, 215, 255, .25);
+    }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid var(--line); background: color-mix(in srgb, var(--navy-2) 78%, transparent);
+      color: var(--cyan); display: grid; place-items: center; font-size: 15px;
+    }
+    .cta-pill {
+      padding: 0 18px; height: 38px; border-radius: 999px; border: 0;
+      font-weight: 700; font-size: 12px; color: #032031;
+      background: linear-gradient(135deg, #42e8ff, #00b8d9);
+      box-shadow: 0 6px 20px rgba(0, 215, 255, .28);
+    }
+    :root[data-theme='light'] .cta-pill { color: #fff; background: linear-gradient(135deg, #1b9eb8, #0b7b94); }
+
+    /* Sección Productos */
+    .section--products {
+      position: relative; isolation: isolate; overflow: hidden;
+      min-height: calc(100vh - 76px);
+      display: flex; align-items: flex-start;
+      padding-top: clamp(20px, calc(13vh - 61px), 58px);
+      padding-bottom: 42px;
+      background: var(--navy);
+    }
+    .section--products::before {
+      content: ''; position: absolute; z-index: -2; inset: 0;
+      background-image: var(--products-bg-image);
+      background-position: center top;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+    .section--products::after {
+      content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(6, 23, 40, .48) 0%, rgba(6, 23, 40, .05) 24%, rgba(6, 23, 40, .06) 68%, var(--navy) 100%);
+    }
+    :root[data-theme='light'] .section--products::after {
+      background: linear-gradient(180deg, rgba(238, 247, 251, .28) 0%, rgba(238, 247, 251, 0) 24%, rgba(238, 247, 251, .04) 74%, var(--navy) 100%);
+    }
+    .container { width: min(1180px, calc(100% - 80px)); margin-inline: auto; position: relative; z-index: 1; }
+    .section-heading { text-align: center; margin-bottom: clamp(148px, calc(31vh - 38px), 228px); }
+    .eyebrow {
+      margin: 0 0 17px; color: #5ef2ff;
+      font: 700 10px/1.2 Manrope, sans-serif; letter-spacing: .34em;
+      text-shadow: 0 2px 14px rgba(4, 16, 28, .95);
+    }
+    .section-heading h2 {
+      margin: 0; font-family: Manrope, sans-serif; font-weight: 800;
+      font-size: clamp(28px, 4vw, 50px); line-height: 1.05; letter-spacing: -.05em;
+      text-shadow: 0 3px 22px rgba(4, 16, 28, .92);
+    }
+    :root[data-theme='light'] .eyebrow { color: #05647c; text-shadow: 0 1px 12px rgba(242, 249, 253, .95); }
+    :root[data-theme='light'] .section-heading h2 { color: #062135; text-shadow: 0 2px 16px rgba(242, 249, 253, .92); }
+
+    /* PROPUESTA 2: Capas Espaciales 3D + Haz Perimetral Aurora (Spatial depth + Conic light beam) */
+    .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .spatial-card {
+      --acc: 55, 239, 255;
+      --rx: 0deg;
+      --ry: 0deg;
+      --sc: 1;
+      --gx: 50%;
+      --gy: 20%;
+      position: relative;
+      min-height: 240px;
+      padding: 29px 27px 24px;
+      border-radius: 18px;
+      display: flex; flex-direction: column; align-items: flex-start;
+      transform-style: preserve-3d;
+      transform-origin: 50% 0%;
+      transform: perspective(980px) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--sc));
+      background:
+        radial-gradient(110% 80% at 15% 0%, rgba(var(--acc), .2), transparent 60%),
+        linear-gradient(155deg, rgba(11, 44, 68, .82), rgba(5, 22, 42, .88));
+      border: 1px solid rgba(var(--acc), .28);
+      backdrop-filter: blur(18px) saturate(165%);
+      box-shadow:
+        0 18px 40px rgba(0, 6, 18, .38),
+        inset 0 1px 0 rgba(255, 255, 255, .14);
+      transition: transform .26s cubic-bezier(.22, 1, .36, 1), box-shadow .28s ease, border-color .28s ease;
+    }
+    :root[data-theme='light'] .spatial-card {
+      background:
+        radial-gradient(110% 80% at 15% 0%, rgba(var(--acc), .18), transparent 60%),
+        linear-gradient(155deg, rgba(246, 252, 255, .9), rgba(221, 241, 249, .86));
+      border-color: rgba(var(--acc), .36);
+      box-shadow:
+        0 16px 38px rgba(14, 70, 96, .14),
+        inset 0 1px 0 rgba(255, 255, 255, .96);
+    }
+
+    /* Haz luminoso perimetral animado sobre el borde de cristal */
+    .spatial-card::before {
+      content: ''; position: absolute; inset: -1px; z-index: 0; border-radius: inherit; pointer-events: none;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--beam-angle),
+        transparent 0deg,
+        transparent 210deg,
+        rgba(var(--acc), .95) 265deg,
+        rgba(255, 255, 255, .95) 290deg,
+        rgba(var(--acc), .85) 315deg,
+        transparent 360deg
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: .18;
+      transition: opacity .26s ease;
+    }
+
+    /* Plano luminoso interno a Z=6px */
+    .spatial-card::after {
+      content: ''; position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none;
+      background: radial-gradient(220px circle at var(--gx) var(--gy), rgba(var(--acc), .22), transparent 68%);
+      opacity: 0;
+      transform: translateZ(6px);
+      transition: opacity .26s ease;
+    }
+
+    .spatial-card:hover, .spatial-card:focus-within {
+      --sc: 1.032;
+      z-index: 3;
+      border-color: rgba(var(--acc), .62);
+      box-shadow:
+        0 30px 66px rgba(0, 8, 22, .62),
+        0 0 40px rgba(var(--acc), .24),
+        inset 0 1px 0 rgba(255, 255, 255, .24);
+      animation: beam-sweep 2.8s linear infinite;
+    }
+    :root[data-theme='light'] .spatial-card:hover,
+    :root[data-theme='light'] .spatial-card:focus-within {
+      box-shadow:
+        0 28px 60px rgba(12, 62, 88, .25),
+        0 0 36px rgba(var(--acc), .22),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+    .spatial-card:hover::before, .spatial-card:focus-within::before { opacity: 1; }
+    .spatial-card:hover::after, .spatial-card:focus-within::after { opacity: 1; }
+    @keyframes beam-sweep { to { --beam-angle: 505deg; } }
+
+    /* Capas interiores con profundidad Z escalonada */
+    .card-top {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px; position: relative; z-index: 2;
+      transform: translateZ(12px);
+    }
+    .card-category {
+      color: var(--cyan); font-size: 10px; font-weight: 700; letter-spacing: .24em;
+      padding: 4px 9px; border-radius: 7px;
+      background: rgba(var(--acc), .1);
+      border: 1px solid rgba(var(--acc), .24);
+      transition: background .25s ease, border-color .25s ease;
+    }
+    .spatial-card:hover .card-category {
+      background: rgba(var(--acc), .2);
+      border-color: rgba(var(--acc), .48);
+    }
+    :root[data-theme='light'] .card-category { color: #05647c; }
+    .card-index { color: rgba(169, 198, 216, .58); font: 700 11px/1 Manrope, sans-serif; letter-spacing: .12em; }
+    :root[data-theme='light'] .card-index { color: rgba(8, 35, 56, .45); }
+
+    .spatial-card h3 {
+      position: relative; z-index: 2; margin: 0;
+      font-family: Manrope, sans-serif; font-size: 27px; font-weight: 800; letter-spacing: -.04em;
+      transform: translateZ(20px);
+    }
+    .spatial-card p.card-desc {
+      position: relative; z-index: 2; margin: 14px 0 22px; max-width: 220px;
+      color: var(--muted); font-size: 14.5px; line-height: 1.5;
+      transform: translateZ(16px);
+    }
+    .card-link {
+      position: relative; z-index: 2; margin-top: auto;
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--cyan); font-size: 12.5px; font-weight: 700;
+      transform: translateZ(24px);
+    }
+    .card-link span { transition: transform .22s ease; font-size: 18px; line-height: 1; }
+    .spatial-card:hover .card-link span { transform: translateX(5px); }
+
+    /* Barra flotante comparadora */
+    .mock-switchbar {
+      position: fixed; bottom: 16px; right: 20px; z-index: 40;
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(6, 23, 40, .86); color: #edf7ff;
+      border: 1px solid rgba(55, 239, 255, .36);
+      backdrop-filter: blur(14px);
+      font-size: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
+    }
+    .mock-switchbar strong { color: #5ef2ff; }
+    .mock-switchbar a {
+      padding: 5px 11px; border-radius: 999px; font-weight: 700;
+      background: rgba(255, 255, 255, .1); transition: background .2s;
+    }
+    .mock-switchbar a:hover { background: rgba(55, 239, 255, .25); }
+
+    @media (min-width: 901px) and (max-height: 820px) {
+      .section-heading { margin-bottom: clamp(148px, calc(31vh - 38px), 210px); }
+      .spatial-card { min-height: 214px; padding: 22px 22px 18px; }
+    }
+    @media (max-width: 900px) {
+      .desktop-nav { display: none; }
+      .site-header { justify-content: space-between; gap: 12px; padding-inline: 16px; }
+      .container { width: min(100% - 48px, 680px); }
+      .section--products::before { background-size: auto 580px; background-position: center 42px; }
+      .section-heading { margin-bottom: 84px; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .cta-pill { display: none; }
+      .mock-switchbar { left: 12px; right: 12px; bottom: 12px; max-width: calc(100vw - 24px); flex-wrap: wrap; justify-content: space-between; gap: 8px; border-radius: 16px; }
+      .section--products::before { background-size: auto 560px; background-position: center 68px; }
+      .section-heading { margin-bottom: 86px; }
+      .product-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .spatial-card:hover, .spatial-card:focus-within { --rx: 0deg; --ry: 0deg; --sc: 1; animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-lockup">
+      <img id="brand-logo-img" class="brand-mark" alt="Anclora SecureFlow" />
+      <span class="brand-name"><strong>Anclora</strong> <em>SecureFlow</em></span>
+    </div>
+    <nav class="desktop-nav" aria-label="Navegación mockup">
+      <a href="#products" data-nav="0">Productos</a>
+      <a href="#products" data-nav="1">Seguridad</a>
+      <a href="#products" data-nav="2">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <div class="pill-switch" role="group" aria-label="Idioma">
+        <button type="button" class="is-active" data-lang="es">ES</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">☾</button>
+      <button type="button" class="cta-pill" data-nav="3">Solicitar acceso</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="products" class="section--products">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow" id="eyebrow"></p>
+          <h2 id="title"></h2>
+        </div>
+        <div class="product-grid" id="grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mock-switchbar">
+    <span><strong>Mockup 2:</strong> Capas Espaciales 3D + Haz Perimetral Aurora</span>
+    <a href="products-mockup-1.html">← Ver Mockup 1</a>
+    <a href="index.html">Studio</a>
+  </div>
+
+  <script src="products-mock-shared.js"></script>
+  <script>
+    let locale = 'es';
+    let theme = 'dark';
+    const shared = window.SECUREFLOW_PRODUCTS_MOCK;
+
+    function render() {
+      const t = shared.copy[locale];
+      document.getElementById('eyebrow').textContent = t.eyebrow;
+      document.getElementById('title').textContent = t.title;
+      document.querySelectorAll('[data-nav]').forEach((el) => { el.textContent = t.nav[Number(el.dataset.nav)]; });
+
+      const grid = document.getElementById('grid');
+      grid.innerHTML = '';
+      t.products.forEach((p, idx) => {
+        const card = document.createElement('article');
+        card.className = 'spatial-card';
+        card.style.setProperty('--acc', p.rgb);
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="card-category">${t.categories[p.category]}</span>
+            <span class="card-index">0${idx + 1}</span>
+          </div>
+          <h3>${p.name}</h3>
+          <p class="card-desc">${p.description}</p>
+          <a class="card-link" href="#products">${t.link} <span aria-hidden="true">→</span></a>
+        `;
+        card.addEventListener('pointermove', (ev) => {
+          const r = card.getBoundingClientRect();
+          const nx = (ev.clientX - r.left) / r.width - 0.5;
+          const ny = (ev.clientY - r.top) / r.height - 0.5;
+          // rotateX negativo arriba para no elevar el borde superior hacia el logo
+          const rx = Math.min(0, (-ny * 4.5)).toFixed(2);
+          const ry = (nx * 5.2).toFixed(2);
+          card.style.setProperty('--rx', `${rx}deg`);
+          card.style.setProperty('--ry', `${ry}deg`);
+          card.style.setProperty('--gx', `${((nx + 0.5) * 100).toFixed(1)}%`);
+          card.style.setProperty('--gy', `${((ny + 0.5) * 100).toFixed(1)}%`);
+        });
+        card.addEventListener('pointerleave', () => {
+          card.style.setProperty('--rx', '0deg');
+          card.style.setProperty('--ry', '0deg');
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('[data-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        locale = btn.dataset.lang;
+        document.querySelectorAll('[data-lang]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        render();
+      });
+    });
+
+    document.getElementById('theme-toggle').addEventListener('click', (ev) => {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      ev.currentTarget.textContent = theme === 'dark' ? '☾' : '☀';
+      shared.applyThemeAssets(theme);
+    });
+
+    shared.applyThemeAssets(theme);
+    render();
+  </script>
+</body>
+</html>
