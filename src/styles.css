@@ -520,3 +520,275 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .section--products .product-card:focus-within { --rx: 0deg; --ry: 0deg; --sc: 1; animation: none; }
 }
 
+/* Seguridad: Consola de Custodia con Lente Deslizante Liquid Glass + Fondo Dual */
+.security-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--navy);
+  text-align: center;
+  align-items: center;
+  padding-block: clamp(18px, 3vh, 44px);
+}
+.security-section::before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+  background: url('/assets/secureflow-security-background-dark.png') center center / cover no-repeat;
+  pointer-events: none;
+}
+:root[data-theme='light'] .security-section::before {
+  background-image: url('/assets/secureflow-security-background-light.png');
+}
+.security-section::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+  background: radial-gradient(circle at 50% 48%, rgba(6, 23, 40, .14), rgba(6, 23, 40, .54) 100%);
+  pointer-events: none;
+}
+:root[data-theme='light'] .security-section::after {
+  background: radial-gradient(circle at 50% 48%, rgba(238, 247, 251, .08), rgba(226, 242, 250, .44) 100%);
+}
+
+.security-console-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.security-heading {
+  width: min(780px, 100%);
+  margin: 0 auto clamp(18px, 3vh, 28px);
+}
+.security-heading .eyebrow { margin-bottom: 10px; color: #5ef2ff; text-shadow: 0 2px 14px rgba(4, 16, 28, .9); }
+:root[data-theme='light'] .security-heading .eyebrow { color: #05647c; text-shadow: 0 1px 12px rgba(242, 249, 253, .95); }
+.security-heading h2 { text-shadow: 0 3px 22px rgba(4, 16, 28, .9); }
+:root[data-theme='light'] .security-heading h2 { color: #062135; text-shadow: 0 2px 16px rgba(242, 249, 253, .92); }
+
+/* Dock superior de 3 pilares usando GlassTabs */
+.security-dock-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: clamp(16px, 2.6vh, 26px);
+}
+.security-section .security-dock {
+  max-width: 100%;
+  padding: 5px;
+  border: 1px solid rgba(94, 242, 255, .28);
+  background: rgba(7, 29, 50, .62);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 14px 36px rgba(0, 8, 22, .32);
+}
+:root[data-theme='light'] .security-section .security-dock {
+  border-color: rgba(0, 127, 157, .28);
+  background: rgba(255, 255, 255, .74);
+  box-shadow: inset 0 1px 0 #fff, 0 10px 26px rgba(14, 70, 96, .12);
+}
+.security-section .security-dock button,
+.security-section .security-dock [role='radio'] {
+  min-width: 176px;
+  border: 0;
+  background: transparent;
+  appearance: none;
+  color: var(--muted);
+  font: 700 13.5px/1.2 Manrope, sans-serif;
+}
+.security-section .security-dock [role='radio'][aria-checked='true'] {
+  color: var(--ice);
+}
+:root[data-theme='light'] .security-section .security-dock [role='radio'][aria-checked='true'] {
+  color: #062135;
+}
+.security-section .security-dock__highlight {
+  background: rgba(28, 178, 214, .28);
+  border: 1px solid rgba(94, 242, 255, .52);
+}
+:root[data-theme='light'] .security-section .security-dock__highlight {
+  background: rgba(255, 255, 255, .96);
+  border: 1px solid rgba(0, 127, 157, .42);
+}
+
+/* Consola central Liquid Glass biselada + espacial */
+.security-section .security-console-card {
+  --acc: 55, 239, 255;
+  --rx: 0deg;
+  --ry: 0deg;
+  --sc: 1;
+  --mx: 50%;
+  --my: 16%;
+  width: min(920px, 100%);
+  padding: clamp(22px, 3vw, 34px) clamp(22px, 3.2vw, 38px);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(18px, 2.8vw, 30px);
+  align-items: center;
+  text-align: left;
+  overflow: visible;
+  transform-style: preserve-3d;
+  transform-origin: 50% 0%;
+  transform: perspective(980px) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--sc));
+  background: linear-gradient(155deg, rgba(11, 44, 68, .68), rgba(6, 25, 46, .78));
+  border-color: rgba(var(--acc), .36);
+  backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: 0 22px 48px rgba(0, 8, 22, .4), inset 0 1px 0 rgba(255, 255, 255, .24);
+  transition: transform .26s cubic-bezier(.22, 1, .36, 1), border-color .26s ease, box-shadow .26s ease;
+}
+:root[data-theme='light'] .security-section .security-console-card {
+  background: linear-gradient(155deg, rgba(246, 252, 255, .82), rgba(220, 241, 250, .74));
+  border-color: rgba(var(--acc), .4);
+  box-shadow: 0 18px 40px rgba(14, 70, 96, .14), inset 0 1px 0 rgba(255, 255, 255, .96);
+}
+.security-section .security-console-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--beam-angle),
+    rgba(var(--acc), .16) 0deg,
+    transparent 160deg,
+    rgba(var(--acc), .95) 250deg,
+    rgba(255, 255, 255, .92) 285deg,
+    rgba(var(--acc), .8) 320deg,
+    rgba(var(--acc), .16) 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: .34;
+  transition: opacity .26s ease;
+}
+.security-section .security-console-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(260px circle at var(--mx) var(--my), rgba(255, 255, 255, .18), rgba(var(--acc), .14) 42%, transparent 74%);
+  opacity: 0;
+  transition: opacity .26s ease;
+}
+:root[data-theme='light'] .security-section .security-console-card::after {
+  background: radial-gradient(260px circle at var(--mx) var(--my), rgba(255, 255, 255, .64), rgba(var(--acc), .18) 42%, transparent 74%);
+}
+.security-section .security-console-card:hover,
+.security-section .security-console-card:focus-within {
+  --sc: 1.022;
+  border-color: rgba(var(--acc), .82);
+  box-shadow: 0 28px 60px rgba(0, 8, 22, .56), 0 0 38px rgba(var(--acc), .24), inset 0 1px 0 rgba(255, 255, 255, .36);
+  animation: product-beam-sweep 2.8s linear infinite;
+}
+:root[data-theme='light'] .security-section .security-console-card:hover,
+:root[data-theme='light'] .security-section .security-console-card:focus-within {
+  box-shadow: 0 26px 54px rgba(12, 62, 88, .22), 0 0 32px rgba(var(--acc), .22), inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+.security-section .security-console-card:hover::before,
+.security-section .security-console-card:focus-within::before { opacity: .94; }
+.security-section .security-console-card:hover::after,
+.security-section .security-console-card:focus-within::after { opacity: 1; }
+
+.security-console-emblem {
+  position: relative;
+  z-index: 2;
+  width: 88px;
+  height: 88px;
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  color: rgb(var(--acc));
+  transform: translateZ(20px);
+  border: 1px solid rgba(var(--acc), .5);
+  background: linear-gradient(155deg, rgba(var(--acc), .22), rgba(6, 23, 40, .58));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .42), 0 0 32px rgba(var(--acc), .26);
+}
+:root[data-theme='light'] .security-console-emblem {
+  color: #05647c;
+  background: linear-gradient(155deg, #fff, rgba(var(--acc), .22));
+  box-shadow: inset 0 1px 0 #fff, 0 8px 22px rgba(var(--acc), .2);
+}
+
+.security-console-body { position: relative; z-index: 2; transform: translateZ(16px); }
+.security-console-tag { margin: 0 0 8px; font: 700 10.5px/1 Manrope, sans-serif; letter-spacing: .24em; color: var(--cyan); }
+.security-console-body h3 { margin: 0 0 8px; font-size: clamp(23px, 2.8vw, 30px); font-weight: 800; letter-spacing: -.04em; color: var(--ice); }
+.security-console-lead { margin: 0 0 6px; font-size: 16px; font-weight: 600; color: var(--ice); line-height: 1.45; }
+.security-console-detail { margin: 0 0 16px; font-size: 14px; line-height: 1.55; color: var(--muted); max-width: 640px; }
+
+.security-console-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(var(--acc), .22);
+}
+.security-matrix-pill {
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid rgba(82, 186, 233, .22);
+  background: rgba(6, 23, 40, .44);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color .2s ease, background .2s ease;
+}
+.security-matrix-pill.is-active {
+  color: var(--ice);
+  border-color: rgba(var(--acc), .62);
+  background: rgba(var(--acc), .15);
+}
+:root[data-theme='light'] .security-matrix-pill { background: rgba(255, 255, 255, .68); }
+:root[data-theme='light'] .security-matrix-pill.is-active { background: rgba(var(--acc), .16); color: #062135; }
+.security-matrix-dot { width: 6px; height: 6px; flex: 0 0 6px; border-radius: 50%; background: rgb(var(--acc)); box-shadow: 0 0 8px rgb(var(--acc)); }
+
+.security-cta-wrap { margin-top: clamp(18px, 2.8vh, 28px); }
+
+/* Garantizar que toda la sección Seguridad quepa al entrar incluso en portátiles desktop de poca altura (ej. 1366x630) */
+@media (min-width: 901px) and (max-height: 820px) {
+  .security-section { padding-block: 14px; }
+  .security-heading { margin-bottom: 14px; }
+  .security-heading h2 { font-size: clamp(26px, 5vh, 42px); }
+  .security-dock-wrap { margin-bottom: 14px; }
+  .security-section .security-console-card { padding: 20px 26px; gap: 22px; }
+  .security-console-emblem { width: 74px; height: 74px; border-radius: 20px; }
+  .security-console-body h3 { font-size: 24px; margin-bottom: 5px; }
+  .security-console-lead { font-size: 15px; margin-bottom: 4px; }
+  .security-console-detail { font-size: 13.5px; margin-bottom: 12px; }
+  .security-console-matrix { padding-top: 10px; }
+  .security-matrix-pill { padding: 7px 10px; font-size: 11.5px; }
+  .security-cta-wrap { margin-top: 14px; }
+}
+
+@media (max-width: 760px) {
+  .security-section .security-dock { display: inline-flex; max-width: 100%; }
+  .security-section .security-dock button,
+  .security-section .security-dock [role='radio'] { min-width: 0; width: auto; height: 34px; padding-inline: 10px; font-size: 11px; }
+  .security-section .security-console-card { grid-template-columns: 1fr; padding: 22px 20px; gap: 16px; }
+  .security-console-emblem { width: 64px; height: 64px; border-radius: 18px; }
+  .security-console-matrix { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .security-section .security-console-card:hover,
+  .security-section .security-console-card:focus-within { --rx: 0deg; --ry: 0deg; --sc: 1; animation: none; }
+}
+
