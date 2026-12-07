@@ -5,11 +5,9 @@ PROMOTION_DISPATCH_FULL_CHAIN_ONCE=true
 PROMOTION_STOP_ON_GATE_FAILURE=true
 PROMOTION_REQUIRES_PRE_STEP_GATES=true
 PROMOTION_MECHANISM=.github/workflows/promote.yml
+PROMOTION_AUTHORIZATION=STANDING
 PROMOTION_FLOW=development->staging->production->main
 PROMOTION_SUPPORTED=true
-PROMOTION_AUTHORIZATION=STANDING
-PROMOTION_REQUIRED_CHECKS=validate,deploy
-PROMOTION_AUTHORIZED_CHECK_APPS=github-actions
 SECRET_COMMIT_FORBIDDEN=true
 SECRET_OUTPUT_FORBIDDEN=true
 PROMOTION_FORCE_PUSH_ALLOWED=false
@@ -26,6 +24,8 @@ DEFAULT_BRANCH=development
 WORKING_BRANCH=development
 ANCLORA_FLOW_CONTRACT_VERSION=2.0
 ANCLORA_FLOW_VERSION=1
+PROMOTION_REQUIRED_CHECKS=validate,deploy
+PROMOTION_AUTHORIZED_CHECK_APPS=github-actions
 # Canonical user review and release protocol — workspace policy v2.2
 
 Finished and validated work has standing authorization (D-2026-0066): commit, push `development`, wait for CI, promote through `.github/workflows/promote.yml` (`development` -> `staging` -> `production` -> `main`, fast-forward only), verify the effective deployment and `aos sync`. The owner's express restrictions and this repository's own steps in this manifest prevail.
