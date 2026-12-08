@@ -448,7 +448,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   z-index: 3;
   border-color: rgba(var(--acc), .86);
   box-shadow: 0 28px 62px rgba(0, 8, 22, .56), 0 0 40px rgba(var(--acc), .24), inset 0 1px 0 rgba(255, 255, 255, .36);
-  animation: product-beam-sweep 2.8s linear infinite;
 }
 
 :root[data-theme='light'] .section--products .product-card:hover,
@@ -458,9 +457,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .section--products .product-card:hover::before,
-.section--products .product-card:focus-within::before { opacity: .96; }
+.section--products .product-card:focus-within::before { opacity: .96; animation: sf-beam 2.8s linear infinite; }
 
-@keyframes product-beam-sweep { to { --beam-angle: 505deg; } }
+@keyframes sf-beam { to { --beam-angle: 505deg; } }
 
 /* Capas espaciales internas (Z-depth) + cápsula de categoría */
 .product-card__top {
@@ -692,14 +691,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   --sc: 1.022;
   border-color: rgba(var(--acc), .82);
   box-shadow: 0 28px 60px rgba(0, 8, 22, .56), 0 0 38px rgba(var(--acc), .24), inset 0 1px 0 rgba(255, 255, 255, .36);
-  animation: product-beam-sweep 2.8s linear infinite;
 }
 :root[data-theme='light'] .security-section .security-console-card:hover,
 :root[data-theme='light'] .security-section .security-console-card:focus-within {
   box-shadow: 0 26px 54px rgba(12, 62, 88, .22), 0 0 32px rgba(var(--acc), .22), inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 .security-section .security-console-card:hover::before,
-.security-section .security-console-card:focus-within::before { opacity: .94; }
+.security-section .security-console-card:focus-within::before { opacity: .94; animation: sf-beam 2.8s linear infinite; }
 .security-section .security-console-card:hover::after,
 .security-section .security-console-card:focus-within::after { opacity: 1; }
 
@@ -916,8 +914,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .faq-tile:hover::after,
 .faq-tile.is-open::after { opacity: 1; }
 .faq-spotlight:hover::before,
+.faq-spotlight:focus-within::before,
 .faq-tile:hover::before,
-.faq-tile.is-open::before { opacity: .9; animation: sf-beam 3.2s linear infinite; }
+.faq-tile:focus-within::before { opacity: .9; animation: sf-beam 3.2s linear infinite; }
+.faq-tile.is-open::before { opacity: .9; }
 
 /* Elevación estrictamente FRONTAL hacia el usuario en hover (sin desplazamiento vertical ni escala que difumine texto abierto) */
 .faq-spotlight:hover,
@@ -1379,5 +1379,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .access-note { max-width: 100%; }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .section--products .product-card::before,
+  .security-section .security-console-card::before,
+  .faq-spotlight::before,
+  .faq-tile::before,
+  .access-shell::before { animation: none !important; }
+}
 
 

@@ -18,6 +18,7 @@ playwright-report/
 test-results/
 .cache/
 .tmp/
+/_design-review/anclora-secureflow/correcciones/*.png
 
 # Local editor / operating system files
 .DS_Store

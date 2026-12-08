@@ -43,7 +43,11 @@ export function AccessRequestForm({ locale }: { locale: Locale }) {
 
   const [scope, setScope] = useState<AccessScope>('single');
   const [product, setProduct] = useState<PlanValue>('filestudio');
-  const [message, setMessage] = useState('');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [company, setCompany] = useState('');
+  const [messageText, setMessageText] = useState('');
+  const [requestSent, setRequestSent] = useState(false);
   const [error, setError] = useState('');
   const [themeKey, setThemeKey] = useState(
     () => (typeof document !== 'undefined' ? document.documentElement.dataset.theme ?? 'dark' : 'dark'),
@@ -86,7 +90,7 @@ export function AccessRequestForm({ locale }: { locale: Locale }) {
       product,
       message: String(data.get('message') ?? ''),
     });
-    setMessage(t.note);
+    setRequestSent(true);
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLFormElement>) => {
@@ -171,29 +175,29 @@ export function AccessRequestForm({ locale }: { locale: Locale }) {
             <div className="form-grid access-form-grid">
               <label className="access-field">
                 <span>{t.name}</span>
-                <input name="name" required autoComplete="name" placeholder={t.namePh} />
+                <input name="name" required autoComplete="name" placeholder={t.namePh} value={name} onChange={(event) => setName(event.target.value)} />
               </label>
               <label className="access-field">
                 <span>{t.email}</span>
-                <input name="email" required type="email" autoComplete="email" placeholder={t.emailPh} />
+                <input name="email" required type="email" autoComplete="email" placeholder={t.emailPh} value={email} onChange={(event) => setEmail(event.target.value)} />
               </label>
             </div>
 
             <label className="access-field access-field--full">
               <span>{t.company}</span>
-              <input name="company" autoComplete="organization" placeholder={t.companyPh} />
+              <input name="company" autoComplete="organization" placeholder={t.companyPh} value={company} onChange={(event) => setCompany(event.target.value)} />
             </label>
 
             <label className="access-field access-field--full">
               <span>{t.message}</span>
-              <textarea name="message" rows={3} placeholder={t.messagePh} />
+              <textarea name="message" rows={3} placeholder={t.messagePh} value={messageText} onChange={(event) => setMessageText(event.target.value)} />
             </label>
 
             {error && <p className="form-note access-error" role="alert">{error}</p>}
 
             <div className="access-submit-row">
-              <p className="access-note" role={message ? 'status' : undefined}>
-                {message || t.note}
+              <p className="access-note" role={requestSent ? 'status' : undefined}>
+                {t.note}
               </p>
               <GlassActionButton
                 material="tinted"
