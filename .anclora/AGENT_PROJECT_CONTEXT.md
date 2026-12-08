@@ -35,7 +35,7 @@ de acceso anticipado sin persistir datos en este repositorio.
 ## Fuentes de autoridad
 
 - Política global del workspace: `../AGENTS.md`.
-- Finished and validated work has standing authorization (D-2026-0066): publish, promote (`development` → `staging` → `production` → `main`, via `.github/workflows/promote.yml`, fast-forward only), verify the effective deployment and sync, unless the owner expressly restricts it.
+- Finished and validated work has standing authorization (D-2026-0066): publish, promote (`development` → `staging` → `production` → `main`, via `.github/workflows/promote.yml`, fast-forward only), verify the effective deployment, unless the owner expressly restricts it.
 - Runtime y modelo Git: `.anclora/PRODUCTION_RUNTIME.md`.
 - Adopción AOS: `.anclora/AOS_ADOPTION.md`.
 - Contratos del ecosistema: `anclora-vault` y `anclora-group` cuando estén disponibles en el workspace.
