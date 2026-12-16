@@ -78,9 +78,13 @@ export const copy = {
     },
     form: {
       eyebrow: 'ÚNETE A LA LISTA DE ACCESO ANTICIPADO', title: 'Prepara tu flujo de datos con más seguridad.',
-      body: 'Solicita acceso a una aplicación concreta o a un pack de SecureFlow.', name: 'Nombre', email: 'Email', company: 'Empresa', product: 'Producto o pack de interés', message: 'Mensaje opcional', submit: 'Solicitar acceso', note: 'El formulario queda preparado para conectar con la whitelist. Todavía no se ha enviado ningún dato.',
+      body: 'Solicita acceso a una aplicación concreta o a un pack de SecureFlow.', name: 'Nombre', email: 'Email', company: 'Empresa', product: 'Producto o pack de interés', message: 'Mensaje opcional', submit: 'Solicitar acceso', note: 'Recibirás confirmación y te avisaremos por correo cuando aprobemos tu acceso.',
       namePh: 'Tu nombre o responsable', emailPh: 'nombre@empresa.com', companyPh: 'Organización o equipo', messagePh: 'Cuéntanos qué volumen o flujo necesitas habilitar...',
-      sending: 'Preparando', done: 'Solicitud preparada', required: 'Selecciona un producto o pack.',
+      sending: 'Enviando', done: 'Solicitud enviada', required: 'Selecciona un producto o pack.',
+      packAppsLabel: (count: number) => `Elige ${count} aplicaciones del pack`,
+      packAppsRequired: (count: number) => `Selecciona exactamente ${count} aplicaciones para este pack.`,
+      filestudioCoreNote: 'FileStudio Core es gratuito y sin cuenta en web y local; solicita aquí si buscas futuros derechos Pro o un pack.',
+      submitError: 'No se pudo enviar la solicitud ahora. Inténtalo de nuevo en unos momentos.',
       scopesLabel: 'Tipo de acceso',
       scopes: [
         { id: 'single', label: 'App' },
@@ -157,9 +161,13 @@ export const copy = {
       ],
     },
     form: {
-      eyebrow: 'JOIN THE EARLY ACCESS LIST', title: 'Prepare your data flow with more security.', body: 'Request access to one SecureFlow application or a pack.', name: 'Name', email: 'Email', company: 'Company', product: 'Product or pack of interest', message: 'Optional message', submit: 'Request access', note: 'The form is ready to connect to the whitelist. No data has been sent yet.',
+      eyebrow: 'JOIN THE EARLY ACCESS LIST', title: 'Prepare your data flow with more security.', body: 'Request access to one SecureFlow application or a pack.', name: 'Name', email: 'Email', company: 'Company', product: 'Product or pack of interest', message: 'Optional message', submit: 'Request access', note: 'You will receive a confirmation and we will email you once your access is reviewed.',
       namePh: 'Your full name', emailPh: 'name@company.com', companyPh: 'Organisation or team', messagePh: 'Tell us which document workflow you need to enable...',
-      sending: 'Preparing', done: 'Request prepared', required: 'Select a product or pack.',
+      sending: 'Sending', done: 'Request sent', required: 'Select a product or pack.',
+      packAppsLabel: (count: number) => `Choose ${count} applications for the pack`,
+      packAppsRequired: (count: number) => `Select exactly ${count} applications for this pack.`,
+      filestudioCoreNote: 'FileStudio Core is free and anonymous on web and local; request here for future Pro rights or packs.',
+      submitError: 'Unable to send your request right now. Please try again in a moment.',
       scopesLabel: 'Access scope',
       scopes: [
         { id: 'single', label: 'Single app' },

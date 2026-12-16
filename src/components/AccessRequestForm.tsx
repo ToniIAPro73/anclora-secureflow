@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { GlassActionButton, GlassCard, type GlassOptics } from '@/components/liquid-glass';
 import { plans, type PlanValue } from '../data/plans';
+import { products, type ProductId } from '../data/products';
 import type { Locale } from '../i18n';
 import { copy } from '../i18n';
 import { submitAccessRequest } from '../services/accessRequestService';
@@ -43,6 +44,7 @@ export function AccessRequestForm({ locale }: { locale: Locale }) {
 
   const [scope, setScope] = useState<AccessScope>('single');
   const [product, setProduct] = useState<PlanValue>('filestudio');
+  const [packApps, setPackApps] = useState<ProductId[]>(['purgedoc', 'cleansheet']);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
@@ -64,11 +66,26 @@ export function AccessRequestForm({ locale }: { locale: Locale }) {
 
   const scopedPlans = plans.filter((p) => scopeOfPlan(p.value) === scope);
 
+  const requiredPackCount = product === 'pack-2' ? 2 : product === 'pack-3' ? 3 : 0;
+
+  const togglePackApp = (id: ProductId) => {
+    setError('');
+    setPackApps((current) => {
+      if (current.includes(id)) return current.filter((item) => item !== id);
+      if (requiredPackCount > 0 && current.length >= requiredPackCount) {
+        return [...current.slice(1), id];
+      }
+      return [...current, id];
+    });
+  };
+
   const onScopeChange = (nextScope: AccessScope) => {
     setScope(nextScope);
     const matching = plans.filter((p) => scopeOfPlan(p.value) === nextScope);
     if (!matching.some((p) => p.value === product) && matching[0]) {
       setProduct(matching[0].value);
+      if (matching[0].value === 'pack-2') setPackApps(['purgedoc', 'cleansheet']);
+      if (matching[0].value === 'pack-3') setPackApps(['filestudio', 'purgedoc', 'cleansheet']);
     }
     setError('');
   };
@@ -81,16 +98,27 @@ export function AccessRequestForm({ locale }: { locale: Locale }) {
       setError(t.required);
       throw new Error('invalid');
     }
+    if (requiredPackCount > 0 && packApps.length !== requiredPackCount) {
+      setError(t.packAppsRequired(requiredPackCount));
+      throw new Error('invalid');
+    }
     setError('');
     const data = new FormData(form);
-    await submitAccessRequest({
-      name: String(data.get('name') ?? ''),
-      email: String(data.get('email') ?? ''),
-      company: String(data.get('company') ?? ''),
-      product,
-      message: String(data.get('message') ?? ''),
-    });
-    setRequestSent(true);
+    try {
+      await submitAccessRequest({
+        name: String(data.get('name') ?? ''),
+        email: String(data.get('email') ?? ''),
+        company: String(data.get('company') ?? ''),
+        product,
+        selectedApps: requiredPackCount > 0 ? packApps : undefined,
+        message: String(data.get('message') ?? ''),
+        locale,
+      });
+      setRequestSent(true);
+    } catch {
+      setError(t.submitError);
+      throw new Error('submit_failed');
+    }
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLFormElement>) => {
@@ -163,6 +191,8 @@ export function AccessRequestForm({ locale }: { locale: Locale }) {
                     className={`access-chip${isSelected ? ' is-selected' : ''}`}
                     onClick={() => {
                       setProduct(plan.value);
+                      if (plan.value === 'pack-2') setPackApps((prev) => (prev.length === 2 ? prev : ['purgedoc', 'cleansheet']));
+                      if (plan.value === 'pack-3') setPackApps((prev) => (prev.length === 3 ? prev : ['filestudio', 'purgedoc', 'cleansheet']));
                       setError('');
                     }}
                   >
@@ -171,6 +201,32 @@ export function AccessRequestForm({ locale }: { locale: Locale }) {
                 );
               })}
             </div>
+
+            {requiredPackCount > 0 && (
+              <div className="access-scope-row" style={{ marginTop: '0.75rem' }}>
+                <span className="access-scope-title">{t.packAppsLabel(requiredPackCount)}</span>
+                <div className="access-chips" role="group" aria-label={t.packAppsLabel(requiredPackCount)}>
+                  {products.map((app) => {
+                    const selected = packApps.includes(app.id);
+                    return (
+                      <button
+                        key={app.id}
+                        type="button"
+                        aria-pressed={selected}
+                        className={`access-chip${selected ? ' is-selected' : ''}`}
+                        onClick={() => togglePackApp(app.id)}
+                      >
+                        {app.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {product === 'filestudio' && (
+              <p className="access-note" style={{ marginTop: '0.5rem' }}>{t.filestudioCoreNote}</p>
+            )}
 
             <div className="form-grid access-form-grid">
               <label className="access-field">
